@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+    (function () {
+        var mode = 'std';
+        try {
+            var ui = new URLSearchParams(location.search).get('ui');
+            if (ui === 'wx' || ui === 'std') mode = ui;
+            else if (/MicroMessenger/i.test(navigator.userAgent)) mode = 'wx';
+        } catch (e) {
+            if (/MicroMessenger/i.test(navigator.userAgent)) mode = 'wx';
+        }
+        document.documentElement.className += ' ' + mode;
+    })();
+    </script>
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="nightmode" content="disable">
+    <meta name="x5-night-mode" content="disable">
+    <meta name="renderer" content="webkit">
+    <meta name="theme-color" content="#F8F4EB">
+    <meta name="description" content="学净妙音，分享净土经教、扎根教育、佛歌梵音与往生纪实。愿一切有缘众生，同入弥陀愿海。">
+    <title>21集报告 - 学净妙音</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        @font-face {
+            font-family: 'MaShanZheng';
+            src: url('/fonts/mashanzheng.woff2') format('woff2');
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'NotoSansSC';
+            src: url('/fonts/notosanssc-nav.woff2') format('woff2');
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'NotoSerifSC';
+            src: url('/fonts/notoserifsc-title.woff2') format('woff2');
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        html {
+            color-scheme: only light;
+            background-color: #FAF6F1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+            background-color: #FAF6F1;
+            color: #5C4033;
+            line-height: 1.8;
+            min-height: 100vh;
+            animation: fadeInBg 2.5s ease forwards;
+        }
+
+        /* Background fade-in */
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Fade-in animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 22px 0 16px 0;
+            text-align: center;
+            border-bottom: 1px solid #E8DCC8;
+            background: linear-gradient(90deg, #FBF8F2 0%, #F6F0E5 60%, #F0E6D5 100%);
+            position: relative;
+        }
+
+        header::before {
+            display: none;
+        }
+
+        .logo {
+            position: relative;
+            font-size: 4.4rem;
+            font-weight: 600;
+            color: #5C4033;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            display: block;
+            animation: fadeInUp 3.5s ease both;
+            font-family: 'KaiTi', 'STKaiti', '楷体', 'MaShanZheng', 'LiSu', '隶书', 'Xingkai', '行楷', 'FangSong', '仿宋', 'NSimSun', '新宋体', 'SimSun', '宋体', serif;
+        }
+
+        .tagline {
+            position: relative;
+            font-size: 1.5rem;
+            color: #7A5F48;
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 4px;
+            animation: fadeInUp 3.5s ease 0.3s both;
+        }
+
+        /* Golden Lotus — Standard mobile homepage only */
+        .lotus-wrap {
+            display: none;
+        }
+
+        @keyframes s1 {
+            0% { opacity: 1; transform: scale(1); filter: blur(0); }
+            10% { opacity: 1; }
+            17% { opacity: 0; transform: scale(1.02); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s2 {
+            0%, 9% { opacity: 0; transform: scale(1.04); filter: blur(2px); }
+            16% { opacity: 1; filter: blur(0); }
+            23% { opacity: 1; }
+            30% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s3 {
+            0%, 22% { opacity: 0; transform: scale(1.05); filter: blur(2px); }
+            29% { opacity: 1; filter: blur(0); }
+            36% { opacity: 1; }
+            43% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s4 {
+            0%, 35% { opacity: 0; transform: scale(1.06); filter: blur(2px); }
+            42% { opacity: 1; filter: blur(0); }
+            49% { opacity: 1; }
+            56% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s5 {
+            0%, 48% { opacity: 0; transform: scale(1.06); filter: blur(2px); }
+            55% { opacity: 1; filter: blur(0); }
+            62% { opacity: 1; }
+            69% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s6 {
+            0%, 61% { opacity: 0; transform: scale(1.07); filter: blur(2px); }
+            68% { opacity: 1; filter: blur(0); }
+            75% { opacity: 1; }
+            82% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s7 {
+            0%, 74% { opacity: 0; transform: scale(1.08); filter: blur(3px) brightness(0.85); }
+            90% { opacity: 1; }
+            100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+        }
+
+        @keyframes f3Shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.08); }
+        }
+
+        @keyframes stageGrow {
+            0% { opacity: 0; transform: scale(0.94); }
+            25% { opacity: 1; }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes haloPulse {
+            0%, 100% { opacity: 0.25; transform: scale(0.95); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+
+        @keyframes pFloat {
+            0% { opacity: 0; transform: translateY(0); }
+            15% { opacity: 0.9; }
+            80% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-26px); }
+        }
+
+        @keyframes logoSeq {
+            0% { opacity: 0; transform: translateY(9px) scale(1); text-shadow: 1px 1px 2px rgba(0,0,0,0.08); }
+            22% { opacity: 1; transform: translateY(0) scale(1.01); text-shadow: 1px 1px 3px rgba(255,190,90,0.15); }
+            60% { opacity: 1; transform: translateY(0) scale(1.035); text-shadow: 2px 2px 8px rgba(255,190,90,0.32); }
+            100% { opacity: 1; transform: translateY(0) scale(1.06); text-shadow: 2px 2px 10px rgba(255,190,90,0.5); }
+        }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Golden Lotus bloom — Standard version (mobile + desktop) */
+        html.std .lotus-wrap {
+            position: relative;
+            display: inline-block;
+            align-self: center;
+            margin-top: 22px;
+            line-height: 0;
+            text-align: center;
+        }
+
+        .lotus-blessing {
+            margin-top: 14px;
+            line-height: 1.5;
+            font-size: 1.4rem;
+            color: #2a1a0a;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: fadeIn 2s ease 4.2s both;
+        }
+
+        html.std .lotus-stage {
+            position: relative;
+            display: block;
+            width: 212px;
+            margin: 0 auto;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 2px solid rgba(216,178,110,0.9);
+            box-shadow: 0 0 16px rgba(255,210,130,0.45), 0 0 36px rgba(255,210,130,0.22);
+            animation: stageGrow 7s ease-in-out 4.8s both;
+        }
+
+        html.std .lotus-stage::before {
+            content: '';
+            position: absolute;
+            inset: -25% -30%;
+            background: radial-gradient(circle, rgba(255,218,140,0.30) 0%, rgba(255,218,140,0.10) 45%, rgba(255,218,140,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        html.std .lotus-stage::after {
+            content: '';
+            position: absolute;
+            inset: -30%;
+            background: radial-gradient(circle, rgba(255,215,130,0.3) 0%, rgba(255,215,130,0) 65%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: haloPulse 5s ease-in-out 11.8s infinite;
+            pointer-events: none;
+        }
+
+        .lotus-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: transparent;
+            -webkit-clip-path: circle(50%);
+            clip-path: circle(50%);
+        }
+
+        /* WeChat uses an animated image (video autoplay is unreliable in X5) */
+        .lotus-gif {
+            display: none;
+        }
+
+        html.wx .lotus-video {
+            display: none;
+        }
+
+        html.wx .lotus-gif {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-clip-path: circle(50%);
+            clip-path: circle(50%);
+        }
+
+        html.std .p {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #FFD98A;
+            box-shadow: 0 0 5px 1px rgba(255,200,110,0.8);
+            opacity: 0;
+            animation: pFloat 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        html.std .p1 { left: 6%; top: 34%; animation-delay: 11s; }
+        html.std .p2 { left: 90%; top: 30%; animation-delay: 11.4s; }
+        html.std .p3 { left: 12%; top: 66%; animation-delay: 10.8s; }
+        html.std .p4 { left: 84%; top: 62%; animation-delay: 11s; }
+        html.std .p5 { left: 48%; top: 4%; animation-delay: 11.4s; }
+
+        html.std .logo {
+            animation: logoSeq 5.5s cubic-bezier(.22,.61,.36,1) .3s both;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 1px solid #E8DCC8;
+            background-color: rgba(250, 246, 241, 0.9);
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 5px auto;
+            flex-wrap: nowrap;
+            max-width: min(840px, 100%);
+        }
+
+        nav a {
+            color: #3a2a1a;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-family: "Microsoft YaHei", 'NotoSansSC', "PingFang SC", "Noto Sans SC", sans-serif;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            background-color: #FAF6F1;
+            border: 1px solid #C8A97E;
+            border-radius: 20px;
+            padding: 6px 14px;
+            flex: 1;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background-color: #C8A97E;
+            color: #FAF6F1;
+        }
+
+        .post-content .doc-blue p,
+        .doc-blue p {
+            color: #333;
+        }
+
+        .doc-blue p.blue,
+        .doc-blue .blue {
+            color: #1D5BD8;
+            font-weight: 700;
+        }
+
+        .doc-blue a {
+            color: #1D5BD8;
+        }
+
+        .doc-blue .blue.reg {
+            font-weight: 400;
+        }
+
+        .doc-blue .red {
+            color: #D32F2F;
+        }
+
+        .doc-blue .red.bold {
+            font-weight: 700;
+        }
+
+        .doc-blue .black {
+            color: #333;
+            font-weight: 400;
+        }
+
+        .doc-blue .dk {
+            color: #000;
+            font-weight: 700;
+        }
+
+        .doc-blue .hl {
+            background-color: #FFF176;
+        }
+
+        .doc-blue .u-blank {
+            display: inline-block;
+            width: 5em;
+            border-bottom: 1.5px solid #333;
+            vertical-align: baseline;
+            line-height: 0.9;
+        }
+
+        .doc-blue .u-blank.long {
+            width: 8em;
+        }
+
+        .doc-blue .sign {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .point-right,
+        .blink {
+            display: inline-block;
+            animation: blinkHand 1s ease-in-out infinite;
+        }
+
+        @keyframes blinkHand {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.15; }
+        }
+
+        .sub-nav {
+            flex-wrap: nowrap;
+        }
+
+        .report-card {
+            scroll-margin-top: 16px;
+        }
+
+        /* Navigation Notice */
+        .nav-notice {
+            padding: 10px;
+            background-color: #E8DCC8;
+            color: #8B3A3A;
+            font-weight: 600;
+            border: 1px solid #C8A97E;
+            border-radius: 20px;
+            max-width: min(840px, 100%);
+            margin: 10px auto;
+            text-align: center;
+        }
+
+        .nav-notice p {
+            font-size: 1.45rem;
+            color: #8B3A3A;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px 0;
+            width: 100%;
+        }
+
+        /* First-screen wrapper (homepage) — footer stays below the fold */
+        .above-fold {
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+            min-height: 90svh;
+            min-height: 90dvh;
+        }
+
+        .above-fold main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .above-fold footer {
+            margin-top: 26px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6px 0 8px 0;
+            margin-bottom: 4px;
+            background: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            animation: none;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #2a1a0a;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            animation: fadeSlide 2s ease 1.8s both;
+        }
+
+        .hero-desktop p:last-child,
+        .hero-mobile p:nth-child(3) {
+            animation-delay: 3.3s;
+        }
+
+        .hero-desktop p:last-child {
+            margin-top: 12px;
+        }
+
+        .hero-mobile p:nth-child(2) {
+            animation-delay: 1.8s;
+        }
+
+        .hero-mobile p:last-child {
+            animation-delay: 3.3s;
+            margin-top: 12px;
+        }
+
+        .hero-mobile {
+            display: none;
+        }
+
+        .hero-desktop {
+            display: block;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            padding: 45px;
+            margin-bottom: 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid #E8E4DB;
+        }
+
+        .content-section h1 {
+            font-size: 2.2em;
+            color: #5C4033;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #E8DCC8;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .content-section h2 {
+            font-size: 1.8em;
+            color: #5C4033;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #E8DCC8;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-section li {
+            padding: 4px 0;
+            font-size: 1.4em;
+        }
+
+        .content-section h2 {
+            font-size: 1.8em;
+            color: #5C4033;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #E8DCC8;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .content-section p {
+            margin-bottom: 18px;
+            color: #4d4d4d;
+            line-height: 1.9;
+            font-size: 1.25em;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Post List */
+        .post-list {
+            list-style: none;
+        }
+
+        .post-item {
+            background: white;
+            padding: 35px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border: 1px solid #E8E4DB;
+        }
+
+        .post-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-color: #d4c4a8;
+        }
+
+        .post-item h3 {
+            font-size: 1.3em;
+            color: #5C4033;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .post-item h3 a {
+            color: #4a3a2a;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .post-item h3 a:hover {
+            color: #6a5a4a;
+        }
+
+        .post-item .date {
+            color: #9a8a7a;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .post-item .excerpt {
+            color: #6a5a4a;
+            line-height: 1.7;
+        }
+
+        /* Post Page */
+        .post-meta {
+            color: #9a8a7a;
+            font-size: 0.9em;
+            margin: 20px 0;
+            padding-bottom: 20px;
+        }
+
+        .post-meta span {
+            margin-right: 20px;
+        }
+
+        .post-meta a {
+            color: #7a6a5a;
+            text-decoration: none;
+        }
+
+        .post-meta a:hover {
+            color: #5a4a3a;
+        }
+
+        .post-content {
+            line-height: 2.05;
+            color: #4d4d4d;
+        }
+
+        .post-content h2 {
+            font-size: 1.8em;
+            color: #5a4a3a;
+            margin: 30px 0 15px 0;
+        }
+
+        .post-content h3 {
+            font-size: 1.5em;
+            color: #5a4a3a;
+            margin: 25px 0 12px 0;
+        }
+
+        .post-content p {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .post-content li {
+            font-size: 1.4em;
+        }
+
+        .post-content a {
+            color: #8B5A2B;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .post-content a:hover {
+            color: #5a3a1a;
+        }
+
+        /* Framed content cards */
+        .report-card {
+            background: #FDFBF7;
+            border: 1px solid #E8DCC8;
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin: 22px 0;
+            box-shadow: 0 2px 8px rgba(139, 90, 43, 0.07);
+        }
+
+        .report-card h3 {
+            margin-top: 0;
+        }
+
+        .report-card h4 {
+            font-size: 1.35em;
+            color: #8B5A2B;
+            margin: 30px 0 4px 0;
+        }
+
+        .report-card ul {
+            list-style: disc;
+            padding-left: 24px;
+        }
+
+        .ico-grey {
+            filter: grayscale(100%);
+            opacity: 0.8;
+        }
+
+        .report-card ul li::marker {
+            color: #8B5A2B;
+        }
+
+        .report-card > :last-child {
+            margin-bottom: 0;
+        }
+
+        .recommend-card {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FDF3E3 100%);
+            border: 1px solid #E3C99F;
+        }
+
+        /* Expandable catalog */
+        .report-catalog {
+            margin: 4px 0 15px 0;
+        }
+
+        .report-catalog summary {
+            cursor: pointer;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #8B5A2B;
+            padding: 4px 0;
+            list-style: none;
+            user-select: none;
+        }
+
+        .report-catalog summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .report-catalog summary::before {
+            content: "▶ ";
+        }
+
+        .report-catalog[open] summary::before {
+            content: "▼ ";
+        }
+
+        .report-catalog ol,
+        .report-catalog ul {
+            margin: 4px 0 10px 30px;
+        }
+
+        .report-catalog li {
+            font-size: 1.4em;
+            padding: 4px 0;
+        }
+
+        .report-catalog .catalog-doc {
+            margin: 15px 0 5px 0;
+        }
+
+        .post-content blockquote {
+            border-left: 4px solid #8a7a6a;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #6a5a4a;
+            font-style: italic;
+        }
+
+        /* Pagination */
+        .pagination {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        .pagination a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: white;
+            color: #5a4a3a;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #e0d8c8;
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover {
+            background: #f0ece3;
+            border-color: #8a7a6a;
+        }
+
+        .page-number {
+            display: inline-block;
+            padding: 10px 20px;
+            color: #7a6a5a;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 5px 0;
+            border-top: 1px solid #d4c4a8;
+            color: #7a6a5a;
+            margin-top: 8px;
+            background: linear-gradient(to top, #F8F4EB, #F0ECE3);
+        }
+
+        /* Content Notice */
+        .content-notice {
+            margin-top: 35px;
+            padding: 12px;
+            background-color: #E8DCC8;
+            color: #4A3B2A;
+            font-weight: 600;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: inline-block;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-notice p {
+            font-size: 1.15em;
+            color: #4A3B2A;
+            margin: 0;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .core-entries {
+            margin-top: 16px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 6.2s;
+        }
+
+        .core-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .core-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #FAF6F1;
+            border: 1px solid #C8A97E;
+            color: #3a2a1a;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: "Microsoft YaHei", 'NotoSansSC', "PingFang SC", "Noto Sans SC", sans-serif;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 6.2s;
+        }
+
+        .core-link:hover {
+            background-color: #C8A97E;
+            color: #FAF6F1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .post-back {
+            text-align: center;
+            margin: 24px 0 8px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 26px;
+            background: #C8A97E;
+            color: #3a2a1a;
+            text-decoration: none;
+            border-radius: 22px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            transition: opacity 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Back to Home button */
+        .back-home {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 60px 0 20px 0;
+        }
+
+        .back-home .core-link {
+            opacity: 1;
+            animation: none;
+        }
+
+        footer p {
+            margin: 2px 0;
+            color: #6a5a4a;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        footer p:last-child {
+            font-size: 0.95em;
+            color: #5a4a3a;
+            font-weight: 600;
+        }
+
+        .footer-notice {
+            color: #5C4033;
+            font-weight: 700;
+        }
+
+        @media (max-width: 860px) {
+            .footer-notice {
+                color: #3D2A1E;
+                font-weight: 700;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            html, body {
+                overflow-x: hidden;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .container {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 0 10px;
+                overflow-x: clip;
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .post-content img,
+            .post-content table,
+            .post-content video {
+                max-width: 100%;
+                height: auto;
+            }
+
+            main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 8px 0;
+            }
+
+
+            .hero {
+                flex: 0 0 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border-radius: 14px;
+                padding: 8px 6px 10px 6px;
+                margin: 2px 0 6px 0;
+            }
+
+            .top-screen {
+                display: flex;
+                flex-direction: column;
+            }
+
+            header {
+                padding: 10px 0 12px 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                background: transparent;
+                border-bottom: none;
+            }
+
+            header::before {
+                display: none;
+            }
+
+            .logo {
+                font-size: 3.8rem;
+                font-family: 'NotoSerifSC', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+                font-weight: 700;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+                letter-spacing: 2px;
+                white-space: nowrap;
+                margin-bottom: 2px;
+            }
+
+            .tagline {
+                font-size: 1.4rem;
+                white-space: nowrap;
+                color: #2a1a0a;
+                font-weight: 500;
+                letter-spacing: 3px;
+                margin-top: -8px;
+            }
+
+            nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+                padding: 5px 0;
+            }
+
+            .nav-row {
+                display: contents;
+            }
+
+            nav a {
+                font-size: 1.25rem;
+                font-weight: 700;
+                padding: 7px 2px;
+                background-color: #FAF6F1;
+                border: 1px solid #C8A97E;
+                border-radius: 12px;
+                text-align: center;
+                min-height: 46px;
+                overflow: hidden;
+            }
+
+            nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            .sub-nav a {
+                font-size: 1.2rem;
+                padding: 10px 4px;
+                min-height: 44px;
+            }
+
+            .nav-notice {
+                padding: 6px 2px;
+                margin: 4px calc(50% - 50vw);
+                width: 100vw;
+                max-width: 100vw;
+                overflow: hidden;
+            }
+
+
+            .nav-notice p {
+                font-size: min(1.4rem, 4.3vw);
+                letter-spacing: -0.02em;
+                white-space: nowrap;
+                color: #662626;
+            }
+
+            /* Golden Lotus sizing — Standard mobile */
+            html.std .lotus-stage {
+                width: 185px;
+            }
+
+            .lotus-blessing {
+                font-size: 1.3rem;
+                margin-top: 12px;
+                color: #2a1a0a;
+                font-weight: 700;
+            }
+
+            .hero p {
+                color: #2a1a0a;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                line-height: 1.7;
+                margin: 4px auto;
+            }
+
+            .hero-mobile p {
+                margin: 6px auto;
+            }
+
+            .hero-mobile p:last-child {
+                margin-top: 10px;
+            }
+
+            .hero-mobile .hero-title {
+                font-size: 2.2rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                font-family: 'KaiTi', 'STKaiti', 'MaShanZheng', 'LiSu', 'Xingkai', 'FangSong', 'NSimSun', 'SimSun', serif;
+            }
+
+            .hero-mobile {
+                display: block;
+            }
+
+            .hero-desktop {
+                display: none;
+            }
+
+            .core-entries {
+                margin-top: 14px;
+            }
+
+            .core-links {
+                gap: 10px;
+            }
+
+            .core-link {
+                padding: 8px 16px;
+                font-size: 1.0rem;
+                font-weight: 700;
+                color: #2a1a0a;
+            }
+
+            .back-btn {
+                padding: 9px 22px;
+                font-size: 1.05rem;
+            }
+
+            .post-content p,
+            .post-content li {
+                font-size: 1.4em;
+            }
+
+            .content-section h1 {
+                font-size: 1.8em;
+            }
+
+            .content-section h2 {
+                font-size: 1.5em;
+            }
+
+            .post-item h3 {
+                font-size: 1.1em;
+            }
+
+            .content-section {
+                padding: 18px;
+            }
+
+            .report-card {
+                padding: 14px 16px;
+                margin: 12px 0;
+            }
+        }
+        /* ============================================================
+           WeChat Version (China) — FROZEN BASELINE. Do NOT edit.
+           Standard mobile rules above are for active development.
+           ============================================================ */
+        @media (max-width: 860px) {
+            html.wx, html.wx body {
+                overflow-x: hidden;
+            }
+
+            html.wx body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            html.wx .container {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+                overflow-x: clip;
+            }
+
+            .post-content img,
+            .post-content table,
+            html.wx .post-content video {
+                max-width: 100%;
+                height: auto;
+            }
+
+            html.wx main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+
+            html.wx .hero {
+                flex: 0 0 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border-radius: 14px;
+                padding: 10px 6px 12px 6px;
+                margin: 2px 0 8px 0;
+            }
+
+            html.wx .top-screen {
+                display: flex;
+                flex-direction: column;
+            }
+
+            html.wx header {
+                padding: 14px 0 16px 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                background: linear-gradient(90deg, #FBF8F2 0%, #F6F0E5 60%, #F0E6D5 100%);
+            }
+
+            html.wx header::before {
+                display: none;
+            }
+
+            html.wx .logo {
+                font-size: 4.6rem;
+                font-family: 'NotoSerifSC', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+                font-weight: 700;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+                letter-spacing: 2px;
+                white-space: nowrap;
+                margin-bottom: 8px;
+            }
+
+            html.wx .tagline {
+                font-size: 1.4rem;
+                white-space: nowrap;
+                color: #2a1a0a;
+                font-weight: 500;
+                letter-spacing: 3px;
+            }
+
+            /* Golden Lotus — same circular design as Standard */
+            html.wx .lotus-wrap {
+                position: relative;
+                display: inline-block;
+                align-self: center;
+                margin-top: 22px;
+                line-height: 0;
+            }
+
+            html.wx .lotus-stage {
+                position: relative;
+                display: block;
+                width: 185px;
+                aspect-ratio: 1 / 1;
+                border-radius: 50%;
+                border: 2px solid rgba(216,178,110,0.9);
+                box-shadow: 0 0 16px rgba(255,210,130,0.45), 0 0 36px rgba(255,210,130,0.22);
+                animation: stageGrow 7s ease-in-out 4.8s both;
+            }
+
+            html.wx .lotus-stage::before {
+                content: '';
+                position: absolute;
+                inset: -25% -30%;
+                background: radial-gradient(circle, rgba(255,218,140,0.30) 0%, rgba(255,218,140,0.10) 45%, rgba(255,218,140,0) 70%);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            html.wx .lotus-stage::after {
+                content: '';
+                position: absolute;
+                inset: -30%;
+                background: radial-gradient(circle, rgba(255,215,130,0.3) 0%, rgba(255,215,130,0) 65%);
+                border-radius: 50%;
+                opacity: 0;
+                animation: haloPulse 5s ease-in-out 11.8s infinite;
+                pointer-events: none;
+            }
+
+            html.wx .p {
+                position: absolute;
+                width: 3px;
+                height: 3px;
+                border-radius: 50%;
+                background: #FFD98A;
+                box-shadow: 0 0 5px 1px rgba(255,200,110,0.8);
+                opacity: 0;
+                animation: pFloat 5s ease-in-out infinite;
+                pointer-events: none;
+            }
+
+            html.wx .p1 { left: 6%; top: 34%; animation-delay: 11s; }
+            html.wx .p2 { left: 90%; top: 30%; animation-delay: 11.4s; }
+            html.wx .p3 { left: 12%; top: 66%; animation-delay: 10.8s; }
+            html.wx .p4 { left: 84%; top: 62%; animation-delay: 11s; }
+            html.wx .p5 { left: 48%; top: 4%; animation-delay: 11.4s; }
+
+            html.wx .logo {
+                animation: logoSeq 5.5s cubic-bezier(.22,.61,.36,1) .3s both;
+            }
+
+            html.wx nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                padding: 6px 0;
+            }
+
+            html.wx .nav-row {
+                display: contents;
+            }
+
+            html.wx nav a {
+                font-size: 1.42rem;
+                font-weight: 700;
+                padding: 8px 2px;
+                background-color: #FAF6F1;
+                border: 1px solid #C8A97E;
+                border-radius: 12px;
+                text-align: center;
+                min-height: 46px;
+                overflow: hidden;
+            }
+
+            html.wx nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            html.wx nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            html.wx .sub-nav a {
+                font-size: 1.2rem;
+                padding: 10px 4px;
+                min-height: 44px;
+            }
+
+            html.wx .nav-notice {
+                padding: 8px 2px;
+                margin: 5px calc(50% - 50vw);
+                width: 100vw;
+                max-width: 100vw;
+                overflow: hidden;
+            }
+
+
+            html.wx .nav-notice p {
+                font-size: min(1.4rem, 4.3vw);
+                letter-spacing: -0.02em;
+                white-space: nowrap;
+                color: #662626;
+            }
+
+            html.wx .hero p {
+                font-size: 1.6rem;
+                line-height: 1.75;
+                margin: 4px auto;
+            }
+
+            html.wx .hero-mobile p {
+                margin: 6px auto;
+            }
+
+            html.wx .hero-mobile p:last-child {
+                margin-top: 10px;
+            }
+
+            html.wx .hero-mobile .hero-title {
+                font-size: 2.2rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                font-family: 'KaiTi', 'STKaiti', 'MaShanZheng', 'LiSu', 'Xingkai', 'FangSong', 'NSimSun', 'SimSun', serif;
+            }
+
+            html.wx .hero-mobile {
+                display: block;
+            }
+
+            html.wx .hero-desktop {
+                display: none;
+            }
+
+            html.wx .core-entries {
+                margin-top: 14px;
+            }
+
+            html.wx .core-links {
+                gap: 10px;
+            }
+
+            html.wx .core-link {
+                padding: 8px 16px;
+                font-size: 1.0rem;
+                font-weight: 700;
+                color: #2a1a0a;
+            }
+
+            html.wx .back-btn {
+                padding: 9px 22px;
+                font-size: 1.05rem;
+            }
+
+            .post-content p,
+            html.wx .post-content li {
+                font-size: 1.4em;
+            }
+
+            html.wx .content-section h1 {
+                font-size: 1.8em;
+            }
+
+            html.wx .content-section h2 {
+                font-size: 1.5em;
+            }
+
+            html.wx .post-item h3 {
+                font-size: 1.1em;
+            }
+
+            html.wx .content-section {
+                padding: 18px;
+            }
+
+            html.wx .report-card {
+                padding: 14px 16px;
+                margin: 12px 0;
+            }
+        }
+
+    </style>
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="学净妙音" type="application/atom+xml">
+<link rel="alternate" href="/rss2.xml" title="学净妙音" type="application/rss+xml">
+</head>
+<body>
+    <div class="container">
+        
+        
+
+        
+        <nav>
+            
+            <div class="nav-row sub-nav">
+                <a href="/">首页</a>
+                
+                <a href="/21集报告#%E6%8A%A5%E5%91%8A%E7%AE%80%E4%BB%8B">报告简介</a>
+                
+                <a href="/21集报告#%E6%8A%A5%E5%91%8A%E5%86%85%E5%AE%B9">报告内容</a>
+                
+                <a href="/21集报告#%E5%8A%A9%E5%BF%B5%E5%BF%85%E5%A4%87">助念必备</a>
+                
+                <a href="/21集报告#%E7%B2%BE%E5%8D%8E%E6%91%98%E5%BD%95">精华摘录</a>
+                
+            </div>
+            
+        </nav>
+
+        
+        <div class="nav-notice">
+            <p>【仅供个人学习，恭请勿转发至微信群及朋友圈】</p>
+        </div>
+        
+        
+
+        <main>
+            <article class="content-section">
+    <h1>21集报告</h1>
+    
+    <div class="post-content">
+        <div class="report-card">
+<h3 id="报告简介">报告简介</h3>
+<p><img src="/images/gold-lotus-icon2.webp" alt="莲花" style="height:1.6em;width:auto;vertical-align:-0.45em;margin-right:2px">隆重推荐《21集学习报告》（新同修必读）</p>
+<p>内容涵盖净土法义、三种布施、忍辱、因果轮回、《了凡四训》及信愿行等重要修学内容，深入浅出，简明易懂，特别适合现代人学习与实践。<a href="/2026/10/07/隆重推荐21集学习报告/">请点击标题阅读全文。</a></p>
+</div>
+
+<div class="report-card">
+<h3 id="报告内容">报告内容</h3>
+<h4><span class="ico-grey">🎧</span> 音频</h4>
+<ul class="report-catalog">
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F001-%25E6%258A%25A5%25E5%2591%258A%25E7%25AC%25AC%25E4%25BA%258C%25E7%2589%2588%252B%25E5%25BA%258F%25E8%25A8%2580.mp3&t=audio&title=%E5%BA%8F%E3%80%80%E8%A8%80">序　言</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F002-%25E5%25A8%2591%25E5%25A9%2586%25E8%258B%25A6%252B%25E5%2587%2580%25E5%259C%259F%25E4%25B9%2590%252B%25E5%25AD%25A6%25E4%25BD%259B%25E7%259A%2584%25E7%259B%25AE%25E7%259A%25843.mp3&t=audio&title=%E7%AC%AC1%E9%9B%86%EF%BC%9A%E5%A8%91%E5%A9%86%E8%8B%A6%20%E5%87%80%E5%9C%9F%E4%B9%90%20%E5%AD%A6%E4%BD%9B%E7%9A%84%E7%9B%AE%E7%9A%84">第1集：娑婆苦 净土乐 学佛的目的</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F003-%25E4%25BA%25BA%25E8%25BA%25AB%25E6%259C%2589%25E5%25A4%259A%25E4%25B9%2588%25E9%259A%25BE%25E5%25BE%2597%252B%25E4%25BD%259B%25E6%2595%2599%25E6%2598%25AF%25E4%25BD%259B%25E9%2599%2580%25E6%2595%2599%25E8%2582%25B23.mp3&t=audio&title=%E7%AC%AC2%E9%9B%86%EF%BC%9A%E4%BA%BA%E8%BA%AB%E6%9C%89%E5%A4%9A%E4%B9%88%E9%9A%BE%E5%BE%97%20%E4%BD%9B%E6%95%99%E6%98%AF%E4%BD%9B%E9%99%80%E6%95%99%E8%82%B2">第2集：人身有多么难得 佛教是佛陀教育</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F004-%25E8%25B4%25A2%25E5%25B8%2583%25E6%2596%25BD%25E5%25BE%2597%25E8%25B4%25A2%25E5%25AF%258C%252B%25E7%259C%259F%25E6%25AD%25A3%25E7%259B%25AE%25E7%259A%2584%252B%25E5%25A6%2582%25E4%25BD%2595%25E5%25B8%2583%25E6%2596%25BD3.mp3&t=audio&title=%E7%AC%AC3%E9%9B%86%EF%BC%9A%E8%B4%A2%E5%B8%83%E6%96%BD%E5%BE%97%E8%B4%A2%E5%AF%8C%20%E7%9C%9F%E6%AD%A3%E7%9B%AE%E7%9A%84%20%E5%A6%82%E4%BD%95%E5%B8%83%E6%96%BD">第3集：财布施得财富 真正目的 如何布施</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F005-%25E5%25BF%258D%25E8%25BE%25B1%2B%25E9%259D%25A2%25E5%25AF%25B9%25E6%2581%25B6%25E7%25BC%2598%25E7%259A%2584%25E5%258D%2581%25E7%25A7%258D%25E6%2583%25B3%25E6%25B3%2595%2B%25E5%2590%25AC%25E4%25BA%2586%25E5%25B0%25B1%25E4%25B8%258D%25E7%2594%259F%25E6%25B0%2594%25E4%25BA%25863.mp3&t=audio&title=%E7%AC%AC4%E9%9B%86%EF%BC%9A%E5%BF%8D%E8%BE%B1%E9%9D%A2%E5%AF%B9%E6%81%B6%E7%BC%98%E7%9A%84%E5%8D%81%E7%A7%8D%E6%83%B3%E6%B3%95%20%E5%90%AC%E4%BA%86%E5%B0%B1%E4%B8%8D%E7%94%9F%E6%B0%94%E4%BA%86">第4集：忍辱面对恶缘的十种想法 听了就不生气了</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F006-%25E6%25B3%2595%25E5%25B8%2583%25E6%2596%25BD%25E5%25BE%2597%25E8%2581%25AA%25E6%2598%258E%25E6%2599%25BA%25E6%2585%25A7%252B%25E6%2580%258E%25E4%25B9%2588%25E6%25B3%2595%25E5%25B8%2583%25E6%2596%25BD3.mp3&t=audio&title=%E7%AC%AC5%E9%9B%86%EF%BC%9A%E6%B3%95%E5%B8%83%E6%96%BD%E5%BE%97%E8%81%AA%E6%98%8E%E6%99%BA%E6%85%A7%20%E6%80%8E%E4%B9%88%E6%B3%95%E5%B8%83%E6%96%BD">第5集：法布施得聪明智慧 怎么法布施</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F007-%25E6%2597%25A0%25E7%2595%258F%25E5%25B8%2583%25E6%2596%25BD%25E5%25BE%2597%25E5%2581%25A5%25E5%25BA%25B7%25E9%2595%25BF%25E5%25AF%25BF%252B%25E5%2590%2583%25E7%25B4%25A0%25E6%2594%25BE%25E7%2594%259F3.mp3&t=audio&title=%E7%AC%AC6%E9%9B%86%EF%BC%9A%E6%97%A0%E7%95%8F%E5%B8%83%E6%96%BD%E5%BE%97%E5%81%A5%E5%BA%B7%E9%95%BF%E5%AF%BF%20%E5%85%B3%E4%BA%8E%E5%90%83%E7%B4%A0%E6%94%BE%E7%94%9F">第6集：无畏布施得健康长寿 关于吃素放生</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F008-%25E5%259B%25A0%25E6%259E%259C%25E8%25BD%25AE%25E5%259B%259E%25E7%259A%2584%25E7%25A7%2591%25E5%25AD%25A6%25E8%25AF%2581%25E6%2598%258E1.3.mp3&t=audio&title=%E7%AC%AC7%E9%9B%86%EF%BC%9A%E5%9B%A0%E6%9E%9C%E8%BD%AE%E5%9B%9E%E7%9A%84%E7%A7%91%E5%AD%A6%E8%AF%81%E6%98%8E1">第7集：因果轮回的科学证明1</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F009-%25E5%259B%25A0%25E6%259E%259C%25E8%25BD%25AE%25E5%259B%259E%25E7%259A%2584%25E7%25A7%2591%25E5%25AD%25A6%25E8%25AF%2581%25E6%2598%258E2.3.mp3&t=audio&title=%E7%AC%AC8%E9%9B%86%EF%BC%9A%E5%9B%A0%E6%9E%9C%E8%BD%AE%E5%9B%9E%E7%9A%84%E7%A7%91%E5%AD%A6%E8%AF%81%E6%98%8E2">第8集：因果轮回的科学证明2</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F010-%25E5%259B%25A0%25E6%259E%259C%25E8%25BD%25AE%25E5%259B%259E%25E7%259A%2584%25E7%25A7%2591%25E5%25AD%25A6%25E8%25AF%2581%25E6%2598%258E3.3.mp3&t=audio&title=%E7%AC%AC9%E9%9B%86%EF%BC%9A%E5%9B%A0%E6%9E%9C%E8%BD%AE%E5%9B%9E%E7%9A%84%E8%AF%81%E6%98%8E3">第9集：因果轮回的证明3</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F011-%25E5%259B%25A0%25E6%259E%259C%25E8%25BD%25AE%25E5%259B%259E%25E7%259A%2584%25E7%25A7%2591%25E5%25AD%25A6%25E8%25AF%2581%25E6%2598%258E4.3.mp3&t=audio&title=%E7%AC%AC10%E9%9B%86%EF%BC%9A%E5%9B%A0%E6%9E%9C%E8%BD%AE%E5%9B%9E%E7%9A%84%E7%A7%91%E5%AD%A6%E8%AF%81%E6%98%8E4">第10集：因果轮回的科学证明4</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F012-%25E4%25BA%2586%25E5%2587%25A1%25E5%259B%259B%25E8%25AE%25AD1%2B%25E7%25AB%258B%25E5%2591%25BD%25E4%25B9%258B%25E5%25AD%25A6%25EF%25BC%2588%25E6%2594%25B9%25E9%2580%25A0%25E5%2591%25BD%25E8%25BF%2590%25E7%259A%2584%25E9%2581%2593%25E7%2590%2586%25E4%25B8%258E%25E6%2596%25B9%25E6%25B3%2595%25EF%25BC%25893.mp3&t=audio&title=%E7%AC%AC11%E9%9B%86%EF%BC%9A%E4%BA%86%E5%87%A1%E5%9B%9B%E8%AE%AD1%20%E7%AB%8B%E5%91%BD%E4%B9%8B%E5%AD%A6">第11集：了凡四训1 立命之学</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F013-%25E4%25BA%2586%25E5%2587%25A1%25E5%259B%259B%25E8%25AE%25AD2%2B%25E6%2594%25B9%25E8%25BF%2587%25E4%25B9%258B%25E6%25B3%2595%25EF%25BC%2588%25E4%25BA%258B%25E4%25B8%258A%25E6%2594%25B9%2B%25E7%2590%2586%25E4%25B8%258A%25E6%2594%25B9%25EF%25BC%25893.mp3&t=audio&title=%E7%AC%AC12%E9%9B%86%EF%BC%9A%E4%BA%86%E5%87%A1%E5%9B%9B%E8%AE%AD2%20%E6%94%B9%E8%BF%87%E4%B9%8B%E6%B3%95%EF%BC%88%E4%BA%8B%E4%B8%8A%E6%94%B9%20%E7%90%86%E4%B8%8A%E6%94%B9%EF%BC%89">第12集：了凡四训2 改过之法（事上改 理上改）</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F014-%25E4%25BA%2586%25E5%2587%25A1%25E5%259B%259B%25E8%25AE%25AD3%2B%25E6%2594%25B9%25E8%25BF%2587%25E4%25B9%258B%25E6%25B3%2595%25EF%25BC%2588%25E5%25BF%2583%25E4%25B8%258A%25E6%2594%25B9%25EF%25BC%2589%2B%25E7%25A7%25AF%25E5%2596%2584%25E4%25B9%258B%25E6%2596%25B9%25EF%25BC%2588%25E5%258D%2581%25E4%25B8%25AA%25E7%25A7%25AF%25E5%2596%2584%25E6%2595%2585%25E4%25BA%258B%25EF%25BC%25893.mp3&t=audio&title=%E7%AC%AC13%E9%9B%86%EF%BC%9A%E4%BA%86%E5%87%A1%E5%9B%9B%E8%AE%AD3%20%E6%94%B9%E8%BF%87%E4%B9%8B%E6%B3%95%EF%BC%88%E5%BF%83%E4%B8%8A%E6%94%B9%EF%BC%89">第13集：了凡四训3 改过之法（心上改）</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F015-%25E4%25BA%2586%25E5%2587%25A1%25E5%259B%259B%25E8%25AE%25AD4%252B%25E8%25BE%25A8%25E8%25AF%2586%25E5%2596%2584%25E6%2581%25B6%25E7%259A%2584%25E6%25A0%2587%25E5%2587%25863.mp3&t=audio&title=%E7%AC%AC14%E9%9B%86%EF%BC%9A%E4%BA%86%E5%87%A1%E5%9B%9B%E8%AE%AD4%20%E8%BE%A8%E8%AF%86%E5%96%84%E6%81%B6%E7%9A%84%E6%A0%87%E5%87%86">第14集：了凡四训4 辨识善恶的标准</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F016-%25E4%25BA%2586%25E5%2587%25A1%25E5%259B%259B%25E8%25AE%25AD5%2B%25E8%25A1%258C%25E5%2596%2584%25E7%25A7%25AF%25E5%25BE%25B7%25E7%259A%2584%25E5%258D%2581%25E5%25A4%25A7%25E7%25B1%25BB%25E6%2596%25B9%25E6%25B3%2595%2B%25E8%25B0%25A6%25E5%25BE%25B7%25E4%25B9%258B%25E6%2595%25883.mp3&t=audio&title=%E7%AC%AC15%E9%9B%86%EF%BC%9A%E4%BA%86%E5%87%A1%E5%9B%9B%E8%AE%AD5%20%E8%A1%8C%E5%96%84%E7%A7%AF%E5%BE%B7%E7%9A%84%E5%8D%81%E5%A4%A7%E7%B1%BB%E6%96%B9%E6%B3%95%20%E8%B0%A6%E5%BE%B7%E4%B9%8B%E6%95%88">第15集：了凡四训5 行善积德的十大类方法 谦德之效</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F017-%25E8%258F%25A9%25E6%258F%2590%25E5%25BF%2583%252B%25E5%2585%25AD%25E4%25BF%25A1%252B%25E5%258A%25A9%25E5%25BF%25B5%25E7%259A%2584%25E5%258D%2581%25E4%25BA%258C%25E4%25B8%25AA%25E5%25A5%25BD%25E5%25A4%25842.mp3&t=audio&title=%E7%AC%AC16%E9%9B%86%EF%BC%9A%E8%8F%A9%E6%8F%90%E5%BF%83%20%E5%85%AD%E4%BF%A1%20%E5%8A%A9%E5%BF%B5%E7%9A%84%E5%8D%81%E4%BA%8C%E4%B8%AA%E5%A5%BD%E5%A4%84">第16集：菩提心 六信 助念的十二个好处</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F018-%252B%25E8%2588%258D%25E5%25BC%2583%25E4%25BB%258A%25E7%2594%259F%252B%25E4%25B8%2583%25E7%25AC%2594%25E5%258B%25BE3.mp3&t=audio&title=%E7%AC%AC17%E9%9B%86%EF%BC%9A%E8%88%8D%E5%BC%83%E4%BB%8A%E7%94%9F%20%E4%B8%83%E7%AC%94%E5%8B%BE">第17集：舍弃今生 七笔勾</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F019-%25E7%2594%259F%25E6%25AD%25BB%25E5%25BF%2583%25E5%2588%2587%252B%25E4%25BD%259B%25E5%258F%25B7%25E8%2587%25AA%25E7%2584%25B6%25E4%25B8%258D%25E6%2596%25AD.3.mp3&t=audio&title=%E7%AC%AC18%E9%9B%86%EF%BC%9A%E7%94%9F%E6%AD%BB%E5%BF%83%E5%88%87%20%E4%BD%9B%E5%8F%B7%E8%87%AA%E7%84%B6%E4%B8%8D%E6%96%AD">第18集：生死心切 佛号自然不断</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F020-%25E5%259B%259B%25E5%258D%2581%25E5%2585%25AB%25E5%25A4%25A7%25E6%2584%25BF%25E7%25AE%2580%25E4%25BB%258B%252B%25E7%25A9%25B7%25E5%25AD%2590%25E5%2596%25BB3.mp3&t=audio&title=%E7%AC%AC19%E9%9B%86%EF%BC%9A%E5%9B%9B%E5%8D%81%E5%85%AB%E5%A4%A7%E6%84%BF%E7%AE%80%E4%BB%8B%20%E7%A9%B7%E5%AD%90%E5%96%BB">第19集：四十八大愿简介 穷子喻</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F021-%25E4%25BB%2580%25E4%25B9%2588%25E6%2598%25AF%25E5%25BF%25B5%25E4%25BD%259B%252B%25E5%25BF%25B5%25E4%25BD%259B%25E7%259A%2584%25E5%25A5%25BD%25E5%25A4%2584%252B%25E6%2580%258E%25E6%25A0%25B7%25E5%25BF%25B5%25E4%25BD%259B3.mp3&t=audio&title=%E7%AC%AC20%E9%9B%86%EF%BC%9A%E4%BB%80%E4%B9%88%E6%98%AF%E5%BF%B5%E4%BD%9B%20%E5%BF%B5%E4%BD%9B%E7%9A%84%E5%A5%BD%E5%A4%84%20%E6%80%8E%E6%A0%B7%E5%BF%B5%E4%BD%9B">第20集：什么是念佛 念佛的好处 怎样念佛</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F022-%25E5%2590%25AC%25E6%258A%25A5%25E5%2591%258A%25E7%259A%2584%25E6%25AE%258A%25E8%2583%259C%25E5%2588%25A9%25E7%259B%258A%25E4%25B9%258B%25E4%25B8%2580%25E8%25BA%25AB%25E4%25BD%2593%25E5%25A5%25BD%25E8%25BD%25AC%25E7%25AF%2587.mp3&t=audio&title=%E7%AC%AC21%E9%9B%86%EF%BC%9A%E5%90%AC%E6%8A%A5%E5%91%8A%E7%9A%84%E6%AE%8A%E8%83%9C%E5%88%A9%E7%9B%8A%E4%B9%8B%E4%B8%80%20%E7%96%BE%E7%97%85%E5%A5%BD%E8%BD%AC%E7%AF%87">第21集：听报告的殊胜利益之一 疾病好转篇</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F023-%25E5%2590%25AC%25E6%258A%25A5%25E5%2591%258A%25E7%259A%2584%25E6%25AE%258A%25E8%2583%259C%25E5%2588%25A9%25E7%259B%258A%25E4%25B9%258B%25E4%25BA%258C%2520%25E6%25AE%258A%25E8%2583%259C%25E5%25BE%2580%25E7%2594%259F9%25E4%25BE%258B.mp3&t=audio&title=%E7%AC%AC22%E9%9B%86%EF%BC%9A%E5%90%AC%E6%8A%A5%E5%91%8A%E7%9A%84%E6%AE%8A%E8%83%9C%E5%88%A9%E7%9B%8A%E4%B9%8B%E4%BA%8C%20%E6%AE%8A%E8%83%9C%E5%BE%80%E7%94%9F%E7%AF%87">第22集：听报告的殊胜利益之二 殊胜往生篇</a></li>
+</ul>
+
+<style>
+.resume-box { margin: 6px 0 10px 0; padding: 8px 12px; background: #F9F1DE; border-left: 4px solid #C9A86A; border-radius: 10px; font-size: 0.72em; line-height: 2; }
+.resume-box .rtime { color: #7A5F48; font-weight: 600; }
+.resume-box .rbtns { margin-top: 4px; }
+.resume-box a.rbtn { display: inline-block; padding: 5px 16px; margin-right: 10px; border-radius: 16px; text-decoration: none; font-weight: 700; }
+.resume-box a.rbtn.go { background: #C8A97E; color: #3a2a1a; }
+.resume-box a.rbtn.restart { background: #fff; border: 1px solid #C8A97E; color: #7A5F48; }
+.report-card li.cat-head { list-style: none; font-weight: 700; color: #5C4033; }
+</style>
+<script>
+(function () {
+    try {
+        var map = JSON.parse(localStorage.getItem('ppos') || '{}');
+        var links = document.querySelectorAll('.report-catalog a[href*="player.html"]');
+        var best = null;
+        for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var us = new URLSearchParams(a.search);
+            var rec = map[us.get('src')];
+            var pos = typeof rec === 'number' ? rec : (rec && rec.p);
+            var ts = (rec && rec.t) || 0;
+            if (pos > 30 && (!best || ts > best.ts)) best = { a: a, pos: pos, ts: ts };
+        }
+        if (!best) return;
+        var t = Math.floor(best.pos);
+        var label = t >= 3600
+            ? Math.floor(t / 3600) + '时' + Math.floor(t % 3600 / 60) + '分' + t % 60 + '秒'
+            : Math.floor(t / 60) + '分' + t % 60 + '秒';
+        var box = document.createElement('div');
+        box.className = 'resume-box';
+        box.innerHTML = '<div class="rtime">📍 上次听到：' + label + '</div>' +
+            '<div class="rbtns"><a class="rbtn go" href="' + best.a.getAttribute('href') + '&pos=' + t + '">▶ 继续播放</a>' +
+            '<a class="rbtn restart" href="' + best.a.getAttribute('href') + '&pos=0">↺ 从头播放</a></div>';
+        best.a.parentNode.insertBefore(box, best.a.nextSibling);
+    } catch (e) {}
+})();
+</script>
+<h4>📄 文字</h4>
+<ul>
+<li><a href="/docs/report21">二十一集学习报告</a></li>
+</ul>
+</div>
+
+<div class="report-card">
+<h3 id="助念必备">助念必备</h3>
+<h4><span class="ico-grey">🎧</span> 音频</h4>
+<ul>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F025-%25E4%25B8%25B4%25E7%25BB%2588%25E5%258A%259D%25E5%25AF%25BC%25E8%25AF%258D10%25E9%2581%258D2.mp3&t=audio&title=%E4%B8%B4%E7%BB%88%E5%8A%9D%E5%AF%BC%E8%AF%8D">临终劝导词</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F026-%25E4%25B8%25AD%25E9%2598%25B4%25E8%25BA%25AB%25E5%25BC%2580%25E5%25AF%25BC%25E8%25AF%258D3%25E9%2581%258D2.mp3&t=audio&title=%E4%B8%AD%E9%98%B4%E8%BA%AB%E5%BC%80%E5%AF%BC%E8%AF%8D">中阴身开导词</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F024-%25E6%2596%25B0%25E7%2589%2588%25E5%25BF%258F%25E6%2582%2594%25E6%2596%25875%25E9%2581%258D.mp3&t=audio&title=%E5%BF%8F%E6%82%94%E6%96%87">忏悔文</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F21%25E9%259B%2586%25E6%258A%25A5%25E5%2591%258A%2F%25E8%25A7%25A3%25E5%2586%25A4%25E5%25AF%25BC%25E5%25BD%2592%25E5%2587%2580%25E5%259C%259F%25E6%2596%2587%2B%25E9%2599%2584100%25E5%258F%25A5%25E4%25BD%259B%25E5%258F%25B72.MP3&t=audio&title=%E8%A7%A3%E5%86%A4%E5%AF%BC%E5%BD%92%E5%87%80%E5%9C%9F%E6%96%87">解冤导归净土文</a></li>
+<li>佛号音频（几种佛号，供助念时选用）</li>
+</ul>
+<h4>📄 文字</h4>
+<ul>
+<li><a href="/docs/linzhong">临终劝导词</a></li>
+<li><a href="/docs/zhongyin">中阴身开导词</a></li>
+<li><a href="/docs/chanhui">忏悔文</a></li>
+<li><a href="/docs/jieyuan">解冤导归净土文</a></li>
+<li><a href="/2026/11/01/念佛人十条临终交代事项/">念佛人十条临终交代事项</a></li>
+</ul>
+</div>
+
+<div class="report-card">
+<h3 id="精华摘录">精华摘录</h3>
+</div>
+
+    </div>
+</article>
+
+<div class="post-back">
+    <a href="/" class="back-btn"><svg width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-0.12em" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg> 返回</a>
+</div>
+
+        </main>
+        
+
+        
+        <footer>
+            <p>&copy; 2026 学净妙音</p>
+            <p>【仅供个人学习，请勿群发，无限感恩！】</p>
+        </footer>
+        
+    </div>
+    <script>
+    (function () {
+        var started = false;
+        function startBloom() {
+            if (started) return;
+            started = true;
+            var g = document.querySelector('.lotus-gif');
+            if (g && g.dataset && g.dataset.src) g.src = g.dataset.src;
+            var v = document.querySelector('.lotus-video');
+            if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(startBloom, 4800);
+        });
+        document.addEventListener('touchstart', function once() {
+            setTimeout(startBloom, 4800);
+            document.removeEventListener('touchstart', once);
+        });
+    })();
+    if (/[?&]debug/.test(location.search)) {
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#333;color:#fff;font-size:11px;padding:8px;z-index:9999;word-break:break-all';
+        d.textContent = 'mode:' + document.documentElement.className +
+            ' | screen:' + screen.width + 'x' + screen.height +
+            ' | inner:' + window.innerWidth + 'x' + window.innerHeight +
+            ' | dpr:' + window.devicePixelRatio +
+            ' | docW:' + document.documentElement.scrollWidth +
+            ' | UA:' + navigator.userAgent;
+        var bad = [];
+        document.querySelectorAll('body *').forEach(function (e) {
+            var r = e.getBoundingClientRect();
+            if (r.width > window.innerWidth + 1) {
+                bad.push(e.tagName + '.' + (e.className || '') + '=' + Math.round(r.width));
+            }
+        });
+        if (bad.length) {
+            d.textContent += ' || WIDE: ' + bad.slice(0, 6).join(' ; ');
+        }
+        document.body.appendChild(d);
+    }
+    </script>
+</body>
+</html>

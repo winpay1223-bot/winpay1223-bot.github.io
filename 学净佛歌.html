@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+    (function () {
+        var mode = 'std';
+        try {
+            var ui = new URLSearchParams(location.search).get('ui');
+            if (ui === 'wx' || ui === 'std') mode = ui;
+            else if (/MicroMessenger/i.test(navigator.userAgent)) mode = 'wx';
+        } catch (e) {
+            if (/MicroMessenger/i.test(navigator.userAgent)) mode = 'wx';
+        }
+        document.documentElement.className += ' ' + mode;
+    })();
+    </script>
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="nightmode" content="disable">
+    <meta name="x5-night-mode" content="disable">
+    <meta name="renderer" content="webkit">
+    <meta name="theme-color" content="#F8F4EB">
+    <meta name="description" content="学净妙音，分享净土经教、扎根教育、佛歌梵音与往生纪实。愿一切有缘众生，同入弥陀愿海。">
+    <title>学净佛歌 - 学净妙音</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        @font-face {
+            font-family: 'MaShanZheng';
+            src: url('/fonts/mashanzheng.woff2') format('woff2');
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'NotoSansSC';
+            src: url('/fonts/notosanssc-nav.woff2') format('woff2');
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'NotoSerifSC';
+            src: url('/fonts/notoserifsc-title.woff2') format('woff2');
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        html {
+            color-scheme: only light;
+            background-color: #FAF6F1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+            background-color: #FAF6F1;
+            color: #5C4033;
+            line-height: 1.8;
+            min-height: 100vh;
+            animation: fadeInBg 2.5s ease forwards;
+        }
+
+        /* Background fade-in */
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Fade-in animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 22px 0 16px 0;
+            text-align: center;
+            border-bottom: 1px solid #E8DCC8;
+            background: linear-gradient(90deg, #FBF8F2 0%, #F6F0E5 60%, #F0E6D5 100%);
+            position: relative;
+        }
+
+        header::before {
+            display: none;
+        }
+
+        .logo {
+            position: relative;
+            font-size: 4.4rem;
+            font-weight: 600;
+            color: #5C4033;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            display: block;
+            animation: fadeInUp 3.5s ease both;
+            font-family: 'KaiTi', 'STKaiti', '楷体', 'MaShanZheng', 'LiSu', '隶书', 'Xingkai', '行楷', 'FangSong', '仿宋', 'NSimSun', '新宋体', 'SimSun', '宋体', serif;
+        }
+
+        .tagline {
+            position: relative;
+            font-size: 1.5rem;
+            color: #7A5F48;
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 4px;
+            animation: fadeInUp 3.5s ease 0.3s both;
+        }
+
+        /* Golden Lotus — Standard mobile homepage only */
+        .lotus-wrap {
+            display: none;
+        }
+
+        @keyframes s1 {
+            0% { opacity: 1; transform: scale(1); filter: blur(0); }
+            10% { opacity: 1; }
+            17% { opacity: 0; transform: scale(1.02); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s2 {
+            0%, 9% { opacity: 0; transform: scale(1.04); filter: blur(2px); }
+            16% { opacity: 1; filter: blur(0); }
+            23% { opacity: 1; }
+            30% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s3 {
+            0%, 22% { opacity: 0; transform: scale(1.05); filter: blur(2px); }
+            29% { opacity: 1; filter: blur(0); }
+            36% { opacity: 1; }
+            43% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s4 {
+            0%, 35% { opacity: 0; transform: scale(1.06); filter: blur(2px); }
+            42% { opacity: 1; filter: blur(0); }
+            49% { opacity: 1; }
+            56% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s5 {
+            0%, 48% { opacity: 0; transform: scale(1.06); filter: blur(2px); }
+            55% { opacity: 1; filter: blur(0); }
+            62% { opacity: 1; }
+            69% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s6 {
+            0%, 61% { opacity: 0; transform: scale(1.07); filter: blur(2px); }
+            68% { opacity: 1; filter: blur(0); }
+            75% { opacity: 1; }
+            82% { opacity: 0; transform: scale(1); filter: blur(2px); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes s7 {
+            0%, 74% { opacity: 0; transform: scale(1.08); filter: blur(3px) brightness(0.85); }
+            90% { opacity: 1; }
+            100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+        }
+
+        @keyframes f3Shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.08); }
+        }
+
+        @keyframes stageGrow {
+            0% { opacity: 0; transform: scale(0.94); }
+            25% { opacity: 1; }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes haloPulse {
+            0%, 100% { opacity: 0.25; transform: scale(0.95); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+
+        @keyframes pFloat {
+            0% { opacity: 0; transform: translateY(0); }
+            15% { opacity: 0.9; }
+            80% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-26px); }
+        }
+
+        @keyframes logoSeq {
+            0% { opacity: 0; transform: translateY(9px) scale(1); text-shadow: 1px 1px 2px rgba(0,0,0,0.08); }
+            22% { opacity: 1; transform: translateY(0) scale(1.01); text-shadow: 1px 1px 3px rgba(255,190,90,0.15); }
+            60% { opacity: 1; transform: translateY(0) scale(1.035); text-shadow: 2px 2px 8px rgba(255,190,90,0.32); }
+            100% { opacity: 1; transform: translateY(0) scale(1.06); text-shadow: 2px 2px 10px rgba(255,190,90,0.5); }
+        }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Golden Lotus bloom — Standard version (mobile + desktop) */
+        html.std .lotus-wrap {
+            position: relative;
+            display: inline-block;
+            align-self: center;
+            margin-top: 22px;
+            line-height: 0;
+            text-align: center;
+        }
+
+        .lotus-blessing {
+            margin-top: 14px;
+            line-height: 1.5;
+            font-size: 1.4rem;
+            color: #2a1a0a;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: fadeIn 2s ease 4.2s both;
+        }
+
+        html.std .lotus-stage {
+            position: relative;
+            display: block;
+            width: 212px;
+            margin: 0 auto;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 2px solid rgba(216,178,110,0.9);
+            box-shadow: 0 0 16px rgba(255,210,130,0.45), 0 0 36px rgba(255,210,130,0.22);
+            animation: stageGrow 7s ease-in-out 4.8s both;
+        }
+
+        html.std .lotus-stage::before {
+            content: '';
+            position: absolute;
+            inset: -25% -30%;
+            background: radial-gradient(circle, rgba(255,218,140,0.30) 0%, rgba(255,218,140,0.10) 45%, rgba(255,218,140,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        html.std .lotus-stage::after {
+            content: '';
+            position: absolute;
+            inset: -30%;
+            background: radial-gradient(circle, rgba(255,215,130,0.3) 0%, rgba(255,215,130,0) 65%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: haloPulse 5s ease-in-out 11.8s infinite;
+            pointer-events: none;
+        }
+
+        .lotus-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: transparent;
+            -webkit-clip-path: circle(50%);
+            clip-path: circle(50%);
+        }
+
+        /* WeChat uses an animated image (video autoplay is unreliable in X5) */
+        .lotus-gif {
+            display: none;
+        }
+
+        html.wx .lotus-video {
+            display: none;
+        }
+
+        html.wx .lotus-gif {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-clip-path: circle(50%);
+            clip-path: circle(50%);
+        }
+
+        html.std .p {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #FFD98A;
+            box-shadow: 0 0 5px 1px rgba(255,200,110,0.8);
+            opacity: 0;
+            animation: pFloat 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        html.std .p1 { left: 6%; top: 34%; animation-delay: 11s; }
+        html.std .p2 { left: 90%; top: 30%; animation-delay: 11.4s; }
+        html.std .p3 { left: 12%; top: 66%; animation-delay: 10.8s; }
+        html.std .p4 { left: 84%; top: 62%; animation-delay: 11s; }
+        html.std .p5 { left: 48%; top: 4%; animation-delay: 11.4s; }
+
+        html.std .logo {
+            animation: logoSeq 5.5s cubic-bezier(.22,.61,.36,1) .3s both;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 1px solid #E8DCC8;
+            background-color: rgba(250, 246, 241, 0.9);
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 5px auto;
+            flex-wrap: nowrap;
+            max-width: min(840px, 100%);
+        }
+
+        nav a {
+            color: #3a2a1a;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-family: "Microsoft YaHei", 'NotoSansSC', "PingFang SC", "Noto Sans SC", sans-serif;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            background-color: #FAF6F1;
+            border: 1px solid #C8A97E;
+            border-radius: 20px;
+            padding: 6px 14px;
+            flex: 1;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background-color: #C8A97E;
+            color: #FAF6F1;
+        }
+
+        .post-content .doc-blue p,
+        .doc-blue p {
+            color: #333;
+        }
+
+        .doc-blue p.blue,
+        .doc-blue .blue {
+            color: #1D5BD8;
+            font-weight: 700;
+        }
+
+        .doc-blue a {
+            color: #1D5BD8;
+        }
+
+        .doc-blue .blue.reg {
+            font-weight: 400;
+        }
+
+        .doc-blue .red {
+            color: #D32F2F;
+        }
+
+        .doc-blue .red.bold {
+            font-weight: 700;
+        }
+
+        .doc-blue .black {
+            color: #333;
+            font-weight: 400;
+        }
+
+        .doc-blue .dk {
+            color: #000;
+            font-weight: 700;
+        }
+
+        .doc-blue .hl {
+            background-color: #FFF176;
+        }
+
+        .doc-blue .u-blank {
+            display: inline-block;
+            width: 5em;
+            border-bottom: 1.5px solid #333;
+            vertical-align: baseline;
+            line-height: 0.9;
+        }
+
+        .doc-blue .u-blank.long {
+            width: 8em;
+        }
+
+        .doc-blue .sign {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .point-right,
+        .blink {
+            display: inline-block;
+            animation: blinkHand 1s ease-in-out infinite;
+        }
+
+        @keyframes blinkHand {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.15; }
+        }
+
+        .sub-nav {
+            flex-wrap: nowrap;
+        }
+
+        .report-card {
+            scroll-margin-top: 16px;
+        }
+
+        /* Navigation Notice */
+        .nav-notice {
+            padding: 10px;
+            background-color: #E8DCC8;
+            color: #8B3A3A;
+            font-weight: 600;
+            border: 1px solid #C8A97E;
+            border-radius: 20px;
+            max-width: min(840px, 100%);
+            margin: 10px auto;
+            text-align: center;
+        }
+
+        .nav-notice p {
+            font-size: 1.45rem;
+            color: #8B3A3A;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px 0;
+            width: 100%;
+        }
+
+        /* First-screen wrapper (homepage) — footer stays below the fold */
+        .above-fold {
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+            min-height: 90svh;
+            min-height: 90dvh;
+        }
+
+        .above-fold main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .above-fold footer {
+            margin-top: 26px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6px 0 8px 0;
+            margin-bottom: 4px;
+            background: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            animation: none;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #2a1a0a;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            animation: fadeSlide 2s ease 1.8s both;
+        }
+
+        .hero-desktop p:last-child,
+        .hero-mobile p:nth-child(3) {
+            animation-delay: 3.3s;
+        }
+
+        .hero-desktop p:last-child {
+            margin-top: 12px;
+        }
+
+        .hero-mobile p:nth-child(2) {
+            animation-delay: 1.8s;
+        }
+
+        .hero-mobile p:last-child {
+            animation-delay: 3.3s;
+            margin-top: 12px;
+        }
+
+        .hero-mobile {
+            display: none;
+        }
+
+        .hero-desktop {
+            display: block;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            padding: 45px;
+            margin-bottom: 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid #E8E4DB;
+        }
+
+        .content-section h1 {
+            font-size: 2.2em;
+            color: #5C4033;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #E8DCC8;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .content-section h2 {
+            font-size: 1.8em;
+            color: #5C4033;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #E8DCC8;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-section li {
+            padding: 4px 0;
+            font-size: 1.4em;
+        }
+
+        .content-section h2 {
+            font-size: 1.8em;
+            color: #5C4033;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #E8DCC8;
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .content-section p {
+            margin-bottom: 18px;
+            color: #4d4d4d;
+            line-height: 1.9;
+            font-size: 1.25em;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Post List */
+        .post-list {
+            list-style: none;
+        }
+
+        .post-item {
+            background: white;
+            padding: 35px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border: 1px solid #E8E4DB;
+        }
+
+        .post-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-color: #d4c4a8;
+        }
+
+        .post-item h3 {
+            font-size: 1.3em;
+            color: #5C4033;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .post-item h3 a {
+            color: #4a3a2a;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .post-item h3 a:hover {
+            color: #6a5a4a;
+        }
+
+        .post-item .date {
+            color: #9a8a7a;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .post-item .excerpt {
+            color: #6a5a4a;
+            line-height: 1.7;
+        }
+
+        /* Post Page */
+        .post-meta {
+            color: #9a8a7a;
+            font-size: 0.9em;
+            margin: 20px 0;
+            padding-bottom: 20px;
+        }
+
+        .post-meta span {
+            margin-right: 20px;
+        }
+
+        .post-meta a {
+            color: #7a6a5a;
+            text-decoration: none;
+        }
+
+        .post-meta a:hover {
+            color: #5a4a3a;
+        }
+
+        .post-content {
+            line-height: 2.05;
+            color: #4d4d4d;
+        }
+
+        .post-content h2 {
+            font-size: 1.8em;
+            color: #5a4a3a;
+            margin: 30px 0 15px 0;
+        }
+
+        .post-content h3 {
+            font-size: 1.5em;
+            color: #5a4a3a;
+            margin: 25px 0 12px 0;
+        }
+
+        .post-content p {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .post-content li {
+            font-size: 1.4em;
+        }
+
+        .post-content a {
+            color: #8B5A2B;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .post-content a:hover {
+            color: #5a3a1a;
+        }
+
+        /* Framed content cards */
+        .report-card {
+            background: #FDFBF7;
+            border: 1px solid #E8DCC8;
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin: 22px 0;
+            box-shadow: 0 2px 8px rgba(139, 90, 43, 0.07);
+        }
+
+        .report-card h3 {
+            margin-top: 0;
+        }
+
+        .report-card h4 {
+            font-size: 1.35em;
+            color: #8B5A2B;
+            margin: 30px 0 4px 0;
+        }
+
+        .report-card ul {
+            list-style: disc;
+            padding-left: 24px;
+        }
+
+        .ico-grey {
+            filter: grayscale(100%);
+            opacity: 0.8;
+        }
+
+        .report-card ul li::marker {
+            color: #8B5A2B;
+        }
+
+        .report-card > :last-child {
+            margin-bottom: 0;
+        }
+
+        .recommend-card {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FDF3E3 100%);
+            border: 1px solid #E3C99F;
+        }
+
+        /* Expandable catalog */
+        .report-catalog {
+            margin: 4px 0 15px 0;
+        }
+
+        .report-catalog summary {
+            cursor: pointer;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #8B5A2B;
+            padding: 4px 0;
+            list-style: none;
+            user-select: none;
+        }
+
+        .report-catalog summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .report-catalog summary::before {
+            content: "▶ ";
+        }
+
+        .report-catalog[open] summary::before {
+            content: "▼ ";
+        }
+
+        .report-catalog ol,
+        .report-catalog ul {
+            margin: 4px 0 10px 30px;
+        }
+
+        .report-catalog li {
+            font-size: 1.4em;
+            padding: 4px 0;
+        }
+
+        .report-catalog .catalog-doc {
+            margin: 15px 0 5px 0;
+        }
+
+        .post-content blockquote {
+            border-left: 4px solid #8a7a6a;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #6a5a4a;
+            font-style: italic;
+        }
+
+        /* Pagination */
+        .pagination {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        .pagination a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: white;
+            color: #5a4a3a;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #e0d8c8;
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover {
+            background: #f0ece3;
+            border-color: #8a7a6a;
+        }
+
+        .page-number {
+            display: inline-block;
+            padding: 10px 20px;
+            color: #7a6a5a;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 5px 0;
+            border-top: 1px solid #d4c4a8;
+            color: #7a6a5a;
+            margin-top: 8px;
+            background: linear-gradient(to top, #F8F4EB, #F0ECE3);
+        }
+
+        /* Content Notice */
+        .content-notice {
+            margin-top: 35px;
+            padding: 12px;
+            background-color: #E8DCC8;
+            color: #4A3B2A;
+            font-weight: 600;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: inline-block;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-notice p {
+            font-size: 1.15em;
+            color: #4A3B2A;
+            margin: 0;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .core-entries {
+            margin-top: 16px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 6.2s;
+        }
+
+        .core-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .core-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #FAF6F1;
+            border: 1px solid #C8A97E;
+            color: #3a2a1a;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: "Microsoft YaHei", 'NotoSansSC', "PingFang SC", "Noto Sans SC", sans-serif;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 6.2s;
+        }
+
+        .core-link:hover {
+            background-color: #C8A97E;
+            color: #FAF6F1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .post-back {
+            text-align: center;
+            margin: 24px 0 8px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 26px;
+            background: #C8A97E;
+            color: #3a2a1a;
+            text-decoration: none;
+            border-radius: 22px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            transition: opacity 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Back to Home button */
+        .back-home {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 60px 0 20px 0;
+        }
+
+        .back-home .core-link {
+            opacity: 1;
+            animation: none;
+        }
+
+        footer p {
+            margin: 2px 0;
+            color: #6a5a4a;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        footer p:last-child {
+            font-size: 0.95em;
+            color: #5a4a3a;
+            font-weight: 600;
+        }
+
+        .footer-notice {
+            color: #5C4033;
+            font-weight: 700;
+        }
+
+        @media (max-width: 860px) {
+            .footer-notice {
+                color: #3D2A1E;
+                font-weight: 700;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            html, body {
+                overflow-x: hidden;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .container {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 0 10px;
+                overflow-x: clip;
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .post-content img,
+            .post-content table,
+            .post-content video {
+                max-width: 100%;
+                height: auto;
+            }
+
+            main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 8px 0;
+            }
+
+
+            .hero {
+                flex: 0 0 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border-radius: 14px;
+                padding: 8px 6px 10px 6px;
+                margin: 2px 0 6px 0;
+            }
+
+            .top-screen {
+                display: flex;
+                flex-direction: column;
+            }
+
+            header {
+                padding: 10px 0 12px 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                background: transparent;
+                border-bottom: none;
+            }
+
+            header::before {
+                display: none;
+            }
+
+            .logo {
+                font-size: 3.8rem;
+                font-family: 'NotoSerifSC', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+                font-weight: 700;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+                letter-spacing: 2px;
+                white-space: nowrap;
+                margin-bottom: 2px;
+            }
+
+            .tagline {
+                font-size: 1.4rem;
+                white-space: nowrap;
+                color: #2a1a0a;
+                font-weight: 500;
+                letter-spacing: 3px;
+                margin-top: -8px;
+            }
+
+            nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+                padding: 5px 0;
+            }
+
+            .nav-row {
+                display: contents;
+            }
+
+            nav a {
+                font-size: 1.25rem;
+                font-weight: 700;
+                padding: 7px 2px;
+                background-color: #FAF6F1;
+                border: 1px solid #C8A97E;
+                border-radius: 12px;
+                text-align: center;
+                min-height: 46px;
+                overflow: hidden;
+            }
+
+            nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            .sub-nav a {
+                font-size: 1.2rem;
+                padding: 10px 4px;
+                min-height: 44px;
+            }
+
+            .nav-notice {
+                padding: 6px 2px;
+                margin: 4px calc(50% - 50vw);
+                width: 100vw;
+                max-width: 100vw;
+                overflow: hidden;
+            }
+
+
+            .nav-notice p {
+                font-size: min(1.4rem, 4.3vw);
+                letter-spacing: -0.02em;
+                white-space: nowrap;
+                color: #662626;
+            }
+
+            /* Golden Lotus sizing — Standard mobile */
+            html.std .lotus-stage {
+                width: 185px;
+            }
+
+            .lotus-blessing {
+                font-size: 1.3rem;
+                margin-top: 12px;
+                color: #2a1a0a;
+                font-weight: 700;
+            }
+
+            .hero p {
+                color: #2a1a0a;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                line-height: 1.7;
+                margin: 4px auto;
+            }
+
+            .hero-mobile p {
+                margin: 6px auto;
+            }
+
+            .hero-mobile p:last-child {
+                margin-top: 10px;
+            }
+
+            .hero-mobile .hero-title {
+                font-size: 2.2rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                font-family: 'KaiTi', 'STKaiti', 'MaShanZheng', 'LiSu', 'Xingkai', 'FangSong', 'NSimSun', 'SimSun', serif;
+            }
+
+            .hero-mobile {
+                display: block;
+            }
+
+            .hero-desktop {
+                display: none;
+            }
+
+            .core-entries {
+                margin-top: 14px;
+            }
+
+            .core-links {
+                gap: 10px;
+            }
+
+            .core-link {
+                padding: 8px 16px;
+                font-size: 1.0rem;
+                font-weight: 700;
+                color: #2a1a0a;
+            }
+
+            .back-btn {
+                padding: 9px 22px;
+                font-size: 1.05rem;
+            }
+
+            .post-content p,
+            .post-content li {
+                font-size: 1.4em;
+            }
+
+            .content-section h1 {
+                font-size: 1.8em;
+            }
+
+            .content-section h2 {
+                font-size: 1.5em;
+            }
+
+            .post-item h3 {
+                font-size: 1.1em;
+            }
+
+            .content-section {
+                padding: 18px;
+            }
+
+            .report-card {
+                padding: 14px 16px;
+                margin: 12px 0;
+            }
+        }
+        /* ============================================================
+           WeChat Version (China) — FROZEN BASELINE. Do NOT edit.
+           Standard mobile rules above are for active development.
+           ============================================================ */
+        @media (max-width: 860px) {
+            html.wx, html.wx body {
+                overflow-x: hidden;
+            }
+
+            html.wx body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            html.wx .container {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+                overflow-x: clip;
+            }
+
+            .post-content img,
+            .post-content table,
+            html.wx .post-content video {
+                max-width: 100%;
+                height: auto;
+            }
+
+            html.wx main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+
+            html.wx .hero {
+                flex: 0 0 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border-radius: 14px;
+                padding: 10px 6px 12px 6px;
+                margin: 2px 0 8px 0;
+            }
+
+            html.wx .top-screen {
+                display: flex;
+                flex-direction: column;
+            }
+
+            html.wx header {
+                padding: 14px 0 16px 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                background: linear-gradient(90deg, #FBF8F2 0%, #F6F0E5 60%, #F0E6D5 100%);
+            }
+
+            html.wx header::before {
+                display: none;
+            }
+
+            html.wx .logo {
+                font-size: 4.6rem;
+                font-family: 'NotoSerifSC', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+                font-weight: 700;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+                letter-spacing: 2px;
+                white-space: nowrap;
+                margin-bottom: 8px;
+            }
+
+            html.wx .tagline {
+                font-size: 1.4rem;
+                white-space: nowrap;
+                color: #2a1a0a;
+                font-weight: 500;
+                letter-spacing: 3px;
+            }
+
+            /* Golden Lotus — same circular design as Standard */
+            html.wx .lotus-wrap {
+                position: relative;
+                display: inline-block;
+                align-self: center;
+                margin-top: 22px;
+                line-height: 0;
+            }
+
+            html.wx .lotus-stage {
+                position: relative;
+                display: block;
+                width: 185px;
+                aspect-ratio: 1 / 1;
+                border-radius: 50%;
+                border: 2px solid rgba(216,178,110,0.9);
+                box-shadow: 0 0 16px rgba(255,210,130,0.45), 0 0 36px rgba(255,210,130,0.22);
+                animation: stageGrow 7s ease-in-out 4.8s both;
+            }
+
+            html.wx .lotus-stage::before {
+                content: '';
+                position: absolute;
+                inset: -25% -30%;
+                background: radial-gradient(circle, rgba(255,218,140,0.30) 0%, rgba(255,218,140,0.10) 45%, rgba(255,218,140,0) 70%);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            html.wx .lotus-stage::after {
+                content: '';
+                position: absolute;
+                inset: -30%;
+                background: radial-gradient(circle, rgba(255,215,130,0.3) 0%, rgba(255,215,130,0) 65%);
+                border-radius: 50%;
+                opacity: 0;
+                animation: haloPulse 5s ease-in-out 11.8s infinite;
+                pointer-events: none;
+            }
+
+            html.wx .p {
+                position: absolute;
+                width: 3px;
+                height: 3px;
+                border-radius: 50%;
+                background: #FFD98A;
+                box-shadow: 0 0 5px 1px rgba(255,200,110,0.8);
+                opacity: 0;
+                animation: pFloat 5s ease-in-out infinite;
+                pointer-events: none;
+            }
+
+            html.wx .p1 { left: 6%; top: 34%; animation-delay: 11s; }
+            html.wx .p2 { left: 90%; top: 30%; animation-delay: 11.4s; }
+            html.wx .p3 { left: 12%; top: 66%; animation-delay: 10.8s; }
+            html.wx .p4 { left: 84%; top: 62%; animation-delay: 11s; }
+            html.wx .p5 { left: 48%; top: 4%; animation-delay: 11.4s; }
+
+            html.wx .logo {
+                animation: logoSeq 5.5s cubic-bezier(.22,.61,.36,1) .3s both;
+            }
+
+            html.wx nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                padding: 6px 0;
+            }
+
+            html.wx .nav-row {
+                display: contents;
+            }
+
+            html.wx nav a {
+                font-size: 1.42rem;
+                font-weight: 700;
+                padding: 8px 2px;
+                background-color: #FAF6F1;
+                border: 1px solid #C8A97E;
+                border-radius: 12px;
+                text-align: center;
+                min-height: 46px;
+                overflow: hidden;
+            }
+
+            html.wx nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            html.wx nav a:hover {
+                background-color: #C8A97E;
+                color: #FAF6F1;
+            }
+
+            html.wx .sub-nav a {
+                font-size: 1.2rem;
+                padding: 10px 4px;
+                min-height: 44px;
+            }
+
+            html.wx .nav-notice {
+                padding: 8px 2px;
+                margin: 5px calc(50% - 50vw);
+                width: 100vw;
+                max-width: 100vw;
+                overflow: hidden;
+            }
+
+
+            html.wx .nav-notice p {
+                font-size: min(1.4rem, 4.3vw);
+                letter-spacing: -0.02em;
+                white-space: nowrap;
+                color: #662626;
+            }
+
+            html.wx .hero p {
+                font-size: 1.6rem;
+                line-height: 1.75;
+                margin: 4px auto;
+            }
+
+            html.wx .hero-mobile p {
+                margin: 6px auto;
+            }
+
+            html.wx .hero-mobile p:last-child {
+                margin-top: 10px;
+            }
+
+            html.wx .hero-mobile .hero-title {
+                font-size: 2.2rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                font-family: 'KaiTi', 'STKaiti', 'MaShanZheng', 'LiSu', 'Xingkai', 'FangSong', 'NSimSun', 'SimSun', serif;
+            }
+
+            html.wx .hero-mobile {
+                display: block;
+            }
+
+            html.wx .hero-desktop {
+                display: none;
+            }
+
+            html.wx .core-entries {
+                margin-top: 14px;
+            }
+
+            html.wx .core-links {
+                gap: 10px;
+            }
+
+            html.wx .core-link {
+                padding: 8px 16px;
+                font-size: 1.0rem;
+                font-weight: 700;
+                color: #2a1a0a;
+            }
+
+            html.wx .back-btn {
+                padding: 9px 22px;
+                font-size: 1.05rem;
+            }
+
+            .post-content p,
+            html.wx .post-content li {
+                font-size: 1.4em;
+            }
+
+            html.wx .content-section h1 {
+                font-size: 1.8em;
+            }
+
+            html.wx .content-section h2 {
+                font-size: 1.5em;
+            }
+
+            html.wx .post-item h3 {
+                font-size: 1.1em;
+            }
+
+            html.wx .content-section {
+                padding: 18px;
+            }
+
+            html.wx .report-card {
+                padding: 14px 16px;
+                margin: 12px 0;
+            }
+        }
+
+    </style>
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="学净妙音" type="application/atom+xml">
+<link rel="alternate" href="/rss2.xml" title="学净妙音" type="application/rss+xml">
+</head>
+<body>
+    <div class="container">
+        
+        
+
+        
+        <nav>
+            
+            <div class="nav-row sub-nav">
+                <a href="/">首页</a>
+            </div>
+            
+        </nav>
+
+        
+        <div class="nav-notice">
+            <p>【仅供个人学习，恭请勿转发至微信群及朋友圈】</p>
+        </div>
+        
+        
+
+        <main>
+            <article class="content-section">
+    <h1>学净佛歌</h1>
+    
+    <div class="post-content">
+        <div class="report-card">
+<h4><span class="ico-grey">🎧</span> 音频</h4>
+<ul>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E4%25BA%25BA%25E5%259C%25A8%25E5%25BD%2592%25E9%2580%25941%25E9%2581%258D.mp3&t=audio&title=%E4%BA%BA%E5%9C%A8%E5%BD%92%E9%80%94">人在归途</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E4%25BD%259B%25E5%258F%258B1%25E9%2581%258D.mp3&t=audio&title=%E4%BD%9B%E5%8F%8B">佛友</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E4%25BD%259B%25E5%258F%258B%25E5%2588%25AB%25E5%2593%25AD1%25E9%2581%258D.mp3&t=audio&title=%E4%BD%9B%E5%8F%8B%E5%88%AB%E5%93%AD">佛友别哭</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E4%25BD%259B%25E5%25BF%25831%25E9%2581%258D.mp3&t=audio&title=%E4%BD%9B%E5%BF%83">佛心</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%2587%2580%25E5%259C%259F%25E5%2586%258D%25E5%259B%259E%25E9%25A6%25961%25E9%2581%258D.mp3&t=audio&title=%E5%87%80%E5%9C%9F%E5%86%8D%E5%9B%9E%E9%A6%96">净土再回首</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%2587%2580%25E5%259C%259F%25E6%2597%25A0%25E9%2599%25901%25E9%2581%258D.mp3&t=audio&title=%E5%87%80%E5%9C%9F%E6%97%A0%E9%99%90">净土无限</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%2587%2580%25E5%259C%259F%25E7%2589%25A7%25E5%25BF%2583%25E6%259B%25B2%25201%25E9%2581%258D.mp3&t=audio&title=%E5%87%80%E5%9C%9F%E7%89%A7%E5%BF%83%E6%9B%B2">净土牧心曲</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%259B%259E%25E5%25AE%25B6%25E7%259A%2584%25E5%25BF%25831%25E9%2581%258D.mp3&t=audio&title=%E5%9B%9E%E5%AE%B6%E7%9A%84%E5%BF%83">回家的心</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%259C%25A8%25E9%2582%25A3%25E8%258E%25B2%25E8%258A%25B1%25E7%259B%259B%25E5%25BC%2580%25E7%259A%2584%25E5%259C%25B0%25E6%2596%25B91%25E9%2581%258D.mp3&t=audio&title=%E5%9C%A8%E9%82%A3%E8%8E%B2%E8%8A%B1%E7%9B%9B%E5%BC%80%E7%9A%84%E5%9C%B0%E6%96%B9">在那莲花盛开的地方</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%25A8%2591%25E5%25A9%2586%25E5%25BF%25B5%25E4%25BD%259B%25E5%25BD%25921%25E9%2581%258D.mp3&t=audio&title=%E5%A8%91%E5%A9%86%E5%BF%B5%E4%BD%9B%E5%BD%92">娑婆念佛归</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%25BF%25B5%25E4%25BD%259B%25E4%25B8%2589%25E5%25BC%25841%25E9%2581%258D.mp3&t=audio&title=%E5%BF%B5%E4%BD%9B%E4%B8%89%E5%BC%84">念佛三弄</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E5%25BF%25B5%25E4%25BD%259B%25E7%259A%2584%25E5%25B0%258F%25E8%258D%25891%25E9%2581%258D.mp3&t=audio&title=%E5%BF%B5%E4%BD%9B%E7%9A%84%E5%B0%8F%E8%8D%89">念佛的小草</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E6%2585%2588%25E7%2588%25B6%25E7%259A%2584%25E6%259E%2581%25E4%25B9%2590%25E5%259B%25BD1%25E9%2581%258D.mp3&t=audio&title=%E6%85%88%E7%88%B6%E7%9A%84%E6%9E%81%E4%B9%90%E5%9B%BD">慈父的极乐国</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E6%2597%25A0%25E9%2587%258F%25E5%258A%25AB%25E6%25A1%2591%25E7%2594%25B0%25E6%25B2%25A7%25E6%25B5%25B71%25E9%2581%258D.mp3&t=audio&title=%E6%97%A0%E9%87%8F%E5%8A%AB%E6%A1%91%E7%94%B0%E6%B2%A7%E6%B5%B7">无量劫桑田沧海</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E6%259E%2581%25E4%25B9%2590%25E5%259C%25A8%25E7%259C%25BC%25E5%2589%258D%25201%25E9%2581%258D.mp3&t=audio&title=%E6%9E%81%E4%B9%90%E5%9C%A8%E7%9C%BC%E5%89%8D">极乐在眼前</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E6%25A2%25A6%25E5%25BD%2592%25E4%25B9%25A11%25E9%2581%258D.mp3&t=audio&title=%E6%A2%A6%E5%BD%92%E4%B9%A1">梦归乡</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E8%258A%25B1%25E9%2597%25B4%25E6%25A2%25A6%25E4%25BA%258B%2520%25E5%2587%2580%25E5%259C%259F%25E7%2589%25881%25E9%2581%258D.mp3&t=audio&title=%E8%8A%B1%E9%97%B4%E6%A2%A6%E4%BA%8B%EF%BC%88%E5%87%80%E5%9C%9F%E7%89%88%EF%BC%89">花间梦事（净土版）</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E4%25BD%259B%25E5%25A3%25B0%25E4%25BE%259D%25E6%2597%25A7%25201%25E9%2581%258D.mp3&t=audio&title=%E4%BD%9B%E5%A3%B0%E4%BE%9D%E6%97%A7">佛声依旧</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E8%25BF%25BD%25E9%259A%258F%25E6%2585%2588%25E6%2584%25BF%25201%25E9%2581%258D.mp3&t=audio&title=%E8%BF%BD%E9%9A%8F%E6%85%88%E6%84%BF">追随慈愿</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E4%25BD%2586%25E5%25BF%25B5%25E9%2598%25BF%25E5%25BC%25A5%25E9%2599%2580%25201%25E9%2581%258D.mp3&t=audio&title=%E4%BD%86%E5%BF%B5%E9%98%BF%E5%BC%A5%E9%99%80">但念阿弥陀</a></li>
+<li><a href="/player.html?src=https%3A%2F%2Fpub-39541b1c309042849ec2dad1bc75638d.r2.dev%2F%25E5%25AD%25A6%25E5%2587%2580%25E4%25BD%259B%25E6%25AD%258C%2F%25E6%25BD%2587%25E6%25B4%2592%25E5%25BD%2592%25E6%259E%2581%25E4%25B9%2590%25201%25E9%2581%258D.mp3&t=audio&title=%E6%BD%87%E6%B4%92%E5%BD%92%E6%9E%81%E4%B9%90">潇洒归极乐</a></li>
+</ul>
+</div>
+
+    </div>
+</article>
+
+<div class="post-back">
+    <a href="/" class="back-btn"><svg width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-0.12em" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg> 返回</a>
+</div>
+
+        </main>
+        
+
+        
+        <footer>
+            <p>&copy; 2026 学净妙音</p>
+            <p>【仅供个人学习，请勿群发，无限感恩！】</p>
+        </footer>
+        
+    </div>
+    <script>
+    (function () {
+        var started = false;
+        function startBloom() {
+            if (started) return;
+            started = true;
+            var g = document.querySelector('.lotus-gif');
+            if (g && g.dataset && g.dataset.src) g.src = g.dataset.src;
+            var v = document.querySelector('.lotus-video');
+            if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(startBloom, 4800);
+        });
+        document.addEventListener('touchstart', function once() {
+            setTimeout(startBloom, 4800);
+            document.removeEventListener('touchstart', once);
+        });
+    })();
+    if (/[?&]debug/.test(location.search)) {
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#333;color:#fff;font-size:11px;padding:8px;z-index:9999;word-break:break-all';
+        d.textContent = 'mode:' + document.documentElement.className +
+            ' | screen:' + screen.width + 'x' + screen.height +
+            ' | inner:' + window.innerWidth + 'x' + window.innerHeight +
+            ' | dpr:' + window.devicePixelRatio +
+            ' | docW:' + document.documentElement.scrollWidth +
+            ' | UA:' + navigator.userAgent;
+        var bad = [];
+        document.querySelectorAll('body *').forEach(function (e) {
+            var r = e.getBoundingClientRect();
+            if (r.width > window.innerWidth + 1) {
+                bad.push(e.tagName + '.' + (e.className || '') + '=' + Math.round(r.width));
+            }
+        });
+        if (bad.length) {
+            d.textContent += ' || WIDE: ' + bad.slice(0, 6).join(' ; ');
+        }
+        document.body.appendChild(d);
+    }
+    </script>
+</body>
+</html>
