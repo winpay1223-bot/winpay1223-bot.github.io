@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>http://example.com/21%E9%9B%86%E6%8A%A5%E5%91%8A.html</loc>
+    <loc>http://example.com/%E5%AD%A6%E5%87%80%E4%BD%9B%E6%AD%8C.html</loc>
     
     <lastmod>2026-12-09</lastmod>
     
@@ -11,9 +11,9 @@
   </url>
   
   <url>
-    <loc>http://example.com/%E5%AD%A6%E5%87%80%E4%BD%9B%E6%AD%8C.html</loc>
+    <loc>http://example.com/21%E9%9B%86%E6%8A%A5%E5%91%8A.html</loc>
     
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
