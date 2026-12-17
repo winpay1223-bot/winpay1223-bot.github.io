@@ -68,6 +68,26 @@
         outline: none;
     }
     video { background: #000; aspect-ratio: 16 / 9; }
+    .modetabs { display: none; gap: 12px; margin-bottom: 16px; }
+    .modetabs.on { display: flex; }
+    .modetabs button {
+        flex: 1;
+        padding: 13px 6px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        font-family: inherit;
+        color: #7A5F48;
+        background: #F9F1DE;
+        border: 2px solid #C8A97E;
+        border-radius: 10px;
+        cursor: pointer;
+        line-height: 1.4;
+    }
+    .modetabs button.sel {
+        background: #C8A97E;
+        color: #3a2a1a;
+    }
+    @media (max-width: 480px) { .modetabs button { font-size: 1.3rem; padding: 15px 6px; } }
     .back-link {
         display: inline-block;
         margin-top: 22px;
@@ -173,6 +193,7 @@
 <body>
 <div class="player-box">
     <div class="p-title" id="title">加载中…</div>
+    <div class="modetabs" id="modetabs"><button type="button" id="btn-audio" class="sel">🔊 聆听佛曲</button><button type="button" id="btn-video">🎬 观赏佛曲</button></div>
     <div class="pin" id="pin">
     <div class="pstick" id="pstick"><picture class="bimg" id="bimg"><source srcset="/images/buddha-linzhong.webp" type="image/webp"><img src="/images/buddha-linzhong.jpg" alt="佛像" fetchpriority="high"></picture>
     <audio id="ap" controls loop preload="auto"></audio></div>
@@ -250,6 +271,51 @@
     el.src = src;
     var p = el.play();
     if (p && p.catch) { p.catch(function () {}); }
+
+    var VIDEOS = {
+        '追随慈愿': {
+            src: 'https://pub-39541b1c309042849ec2dad1bc75638d.r2.dev/%E5%AD%A6%E5%87%80%E4%BD%9C/%E8%BF%BD%E9%9A%8F%E6%85%88%E6%84%BF%20.mp4',
+            poster: '/images/golden-lotus-16x9.jpg'
+        }
+    };
+    if (type !== 'video' && VIDEOS[name]) {
+        var ap = document.getElementById('ap'), vp = document.getElementById('vp');
+        var btnA = document.getElementById('btn-audio'), btnV = document.getElementById('btn-video');
+        var tip = document.getElementById('playhint'), fsh = document.getElementById('fshint');
+        var wxh = document.getElementById('wxhint');
+        var hintA = tip.innerHTML, fshA = fsh.innerHTML;
+        document.getElementById('modetabs').classList.add('on');
+        vp.poster = VIDEOS[name].poster;
+        vp.preload = 'none';
+        function setMode(m) {
+            if (m === 'video') {
+                ap.pause();
+                ap.style.display = 'none';
+                if (!vp.getAttribute('src')) { vp.src = VIDEOS[name].src; vp.load(); }
+                vp.style.display = 'block';
+                hintA = tip.innerHTML;
+                tip.innerHTML = '① 若视频未自动播放，请点击播放按钮 ▶';
+                fshA = fsh.innerHTML;
+                fsh.innerHTML = '② 如需全屏播放，请点一下视频，再点击右下角的小方框 <svg viewBox="0 0 24 24" width="1.4em" height="1.4em" style="vertical-align:-0.25em" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+                fsh.style.display = 'block';
+                wxh.style.display = 'none';
+                btnV.classList.add('sel');
+                btnA.classList.remove('sel');
+            } else {
+                vp.pause();
+                vp.style.display = 'none';
+                ap.style.display = 'block';
+                tip.innerHTML = hintA;
+                fsh.innerHTML = fshA;
+                fsh.style.display = 'none';
+                if (/MicroMessenger/i.test(navigator.userAgent)) wxh.style.display = 'block';
+                btnA.classList.add('sel');
+                btnV.classList.remove('sel');
+            }
+        }
+        btnA.addEventListener('click', function () { setMode('audio'); });
+        btnV.addEventListener('click', function () { setMode('video'); });
+    }
 
     var PPOS = 'ppos', PLAST = 'plast';
     function savePos(v) {
