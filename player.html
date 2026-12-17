@@ -275,7 +275,9 @@
     var VIDEOS = {
         '追随慈愿': {
             src: 'https://pub-39541b1c309042849ec2dad1bc75638d.r2.dev/%E5%AD%A6%E5%87%80%E4%BD%9B%E6%AD%8C/%E8%BF%BD%E9%9A%8F%E6%85%88%E6%84%BF%20.mp4',
-            poster: '/images/golden-lotus-16x9.jpg'
+            poster: '/images/zscy-poster.jpg',
+            w: 320,
+            h: 564
         }
     };
     if (type !== 'video' && VIDEOS[name]) {
@@ -284,9 +286,17 @@
         var tip = document.getElementById('playhint'), fsh = document.getElementById('fshint');
         var wxh = document.getElementById('wxhint');
         var hintA = tip.innerHTML, fshA = fsh.innerHTML;
+        var vc = VIDEOS[name];
         document.getElementById('modetabs').classList.add('on');
-        vp.poster = VIDEOS[name].poster;
+        vp.poster = vc.poster;
         vp.preload = 'none';
+        if (vc.w && vc.h) {
+            vp.style.aspectRatio = vc.w + '/' + vc.h;
+            vp.style.width = '100%';
+            vp.style.maxWidth = vc.w + 'px';
+            vp.style.margin = '0 auto';
+            vp.style.objectFit = 'contain';
+        }
         function setMode(m) {
             if (m === 'video') {
                 ap.pause();
