@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>学净妙音</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f7f3ec;
+    color: #4a3a28;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    line-height: 2;
+    font-size: 20px;
+  }
+  .brand { font-size: 22px; font-weight: 700; color: #6b4f2a; letter-spacing: 4px; margin-bottom: 22px; }
+  h1 { font-size: 30px; font-weight: 600; margin-bottom: 28px; color: #6b4f2a; }
+  .step { font-size: 24px; font-weight: 600; color: #8b5a2b; margin: 18px 0; }
+  .browsers { margin: 22px 0 26px; font-size: 21px; }
+  .browsers div { margin: 6px 0; }
+  .thanks { margin-top: 10px; font-size: 19px; color: #8a7660; }
+  .arrow-hint {
+    position: fixed;
+    top: 14px;
+    right: 22px;
+    font-size: 34px;
+    color: #8b5a2b;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div id="wechat" class="card hidden">
+  <div class="arrow-hint">&#8599;</div>
+  <div class="brand">学净妙音</div>
+  <h1>请使用手机浏览器打开 &#8599;</h1>
+  <p>检测到您正在使用微信内置浏览器访问。</p>
+  <p class="step">请点击右上角「⋯」</p>
+  <p>然后选择：</p>
+  <p class="step">【在浏览器打开】</p>
+  <div class="browsers">
+    <p>推荐使用：</p>
+    <div>• Chrome 浏览器</div>
+    <div>• Safari 浏览器</div>
+    <div>• Edge 浏览器</div>
+  </div>
+  <p class="thanks">在外部浏览器中打开后，即可直接进入网站。</p>
+</div>
+
+<noscript>
+  <div class="card">
+    <div class="brand">学净妙音</div>
+    <h1>请使用手机浏览器打开 &#8599;</h1>
+    <p>当前浏览器未启用 JavaScript，无法自动进入网站。</p>
+    <p>请使用 Chrome、Safari 或 Edge 浏览器重新打开本页面。</p>
+  </div>
+</noscript>
+
+<script>
+  // ====== 外部浏览器自动跳转的网址 ======
+  var REDIRECT_URL = 'https://xuejingmiaoyin.github.io/';
+  // ====================================
+
+  function isWeChat(ua) {
+    return /MicroMessenger/i.test(ua);
+  }
+
+  var ua = navigator.userAgent || '';
+  if (isWeChat(ua) || ua.length === 0) {
+    // 微信内置浏览器，或无法确定浏览器身份：显示引导页，不跳转
+    document.getElementById('wechat').classList.remove('hidden');
+  } else {
+    // 外部浏览器：立即跳转，不留中间页（replace 防止回退循环）
+    window.location.replace(REDIRECT_URL);
+  }
+</script>
+
+</body>
+</html>
