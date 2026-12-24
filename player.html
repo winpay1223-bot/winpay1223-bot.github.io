@@ -268,10 +268,6 @@
             document.getElementById('playhint').textContent = '① 若音频未自动播放，请点击播放按钮 ▶';
         }
     }
-    el.src = src;
-    var p = el.play();
-    if (p && p.catch) { p.catch(function () {}); }
-
     var VIDEOS = {
         '追随慈愿': {
             src: 'https://pub-39541b1c309042849ec2dad1bc75638d.r2.dev/%E5%AD%A6%E5%87%80%E4%BD%9B%E6%AD%8C/%E8%BF%BD%E9%9A%8F%E6%85%88%E6%84%BF%20.mp4',
@@ -280,6 +276,13 @@
             h: 564
         }
     };
+    var defaultVideo = type !== 'video' && !!VIDEOS[name];
+    el.src = src;
+    if (!defaultVideo) {
+        var p = el.play();
+        if (p && p.catch) { p.catch(function () {}); }
+    }
+
     if (type !== 'video' && VIDEOS[name]) {
         var ap = document.getElementById('ap'), vp = document.getElementById('vp');
         var btnA = document.getElementById('btn-audio'), btnV = document.getElementById('btn-video');
@@ -329,6 +332,8 @@
         }
         btnA.addEventListener('click', function () { setMode('audio'); });
         btnV.addEventListener('click', function () { setMode('video'); });
+        ap.preload = 'none';
+        setMode('video');
     }
 
     var PPOS = 'ppos', PLAST = 'plast';
@@ -492,7 +497,7 @@
     if (LYRICS[name]) {
         var lbox = document.getElementById('lyrics');
         lbox.innerHTML = LYRICS[name];
-        lbox.style.display = 'block';
+        lbox.style.display = defaultVideo ? 'none' : 'block';
         document.getElementById('pin').classList.add('st');
     }
 
