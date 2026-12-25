@@ -965,6 +965,56 @@
             font-weight: 700;
         }
 
+        /* Home install-guide button */
+        .install-btn-wrap {
+            width: 100%;
+            max-width: min(840px, 100%);
+            margin: 20px auto;
+        }
+
+        .install-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 62px;
+            background: #FFF9EF;
+            border: 1px solid #CDA976;
+            border-radius: 18px;
+            color: #65472E;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            font-family: "Microsoft YaHei", 'NotoSansSC', "PingFang SC", "Noto Sans SC", sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .install-btn svg {
+            flex: none;
+            stroke: #A67C52;
+        }
+
+        .install-btn:hover {
+            background: #F5E9D3;
+        }
+
+        @media (display-mode: standalone) {
+            .install-btn-wrap {
+                display: none;
+            }
+        }
+
+        html.standalone .install-btn-wrap {
+            display: none;
+        }
+
+        @media (max-width: 860px) {
+            .install-btn {
+                font-size: 17px;
+            }
+        }
+
         @media (max-width: 860px) {
             .footer-notice {
                 color: #3D2A1E;
@@ -1585,6 +1635,10 @@
     }
     </script>
     <script>
+    // ===== PWA: hide install button inside the installed app =====
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        document.documentElement.classList.add('standalone');
+    }
     // ===== PWA service worker =====
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(function () {});
