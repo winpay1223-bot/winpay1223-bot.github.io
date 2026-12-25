@@ -23,6 +23,12 @@
     <meta name="renderer" content="webkit">
     <meta name="theme-color" content="#F8F4EB">
     <meta name="description" content="学净妙音，分享净土经教、扎根教育、佛歌梵音与往生纪实。愿一切有缘众生，同入弥陀愿海。">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="学净妙音">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <title>学净妙音</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <style>
@@ -1573,6 +1579,70 @@
         }
         document.body.appendChild(d);
     }
+    </script>
+    <script>
+    // ===== PWA service worker =====
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+    }
+    // ===== 安装引导（从入口页 ?install=1 跳转过来时显示一次）=====
+    (function () {
+        var ua = navigator.userAgent || '';
+        var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        var dismissed = false;
+        try { dismissed = localStorage.getItem('xjmy-no-install') === '1'; } catch (e) {}
+        if (standalone || dismissed || /MicroMessenger/i.test(ua)) return;
+        if (!/[?&]install=1/.test(location.search)) return;
+
+        var isIOS = /iPad|iPhone|iPod/.test(ua);
+        var deferred = null;
+        var banner = document.createElement('div');
+        banner.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#FFFDF8;border:2px solid #C8A97E;border-radius:16px;box-shadow:0 4px 20px rgba(90,66,38,.25);padding:16px 14px;text-align:center;font-size:16px;color:#4a3a28;line-height:1.6';
+
+        function done() {
+            try { localStorage.setItem('xjmy-no-install', '1'); } catch (e) {}
+            banner.remove();
+            try {
+                var u = new URL(location.href);
+                u.searchParams.delete('install');
+                history.replaceState(null, '', u.pathname + u.search + u.hash);
+            } catch (e) {}
+        }
+
+        function render() {
+            var h = '<div style="font-size:19px;font-weight:700;color:#5a4226;margin-bottom:8px">🌸 把学净妙音放到手机桌面</div>';
+            if (isIOS) {
+                h += '<div style="font-size:16.5px;margin-bottom:10px">① 点底部的「分享」图标 <b>⎋</b><br>② 选「添加到主屏幕」<br>③ 点「添加」</div>';
+            } else if (!deferred) {
+                h += '<div style="font-size:16.5px;margin-bottom:10px">请点浏览器菜单「⋮」<br>再选「添加到主屏幕」或「安装应用」</div>';
+            }
+            h += '<button id="xjmy-install" style="display:block;width:100%;padding:15px;font-size:19px;font-weight:700;letter-spacing:2px;color:#fff;background:#7a5c3e;border:none;border-radius:12px;font-family:inherit;margin-bottom:10px">' +
+                 (isIOS || !deferred ? '📲 我知道了' : '📲 安装学净妙音到手机桌面') + '</button>';
+            h += '<button id="xjmy-later" style="display:block;width:100%;padding:12px;font-size:16px;color:#7a5c3e;background:none;border:1.5px solid #c8a97e;border-radius:12px;font-family:inherit">🌸 暂不安装，直接学习</button>';
+            banner.innerHTML = h;
+            document.body.appendChild(banner);
+            document.getElementById('xjmy-install').onclick = function () {
+                if (deferred) {
+                    deferred.prompt();
+                    deferred.userChoice.then(function (c) {
+                        if (c.outcome === 'accepted') done();
+                        deferred = null;
+                    });
+                } else {
+                    done();
+                }
+            };
+            document.getElementById('xjmy-later').onclick = done;
+        }
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            deferred = e;
+            if (banner.parentNode) { banner.remove(); render(); }
+        });
+        window.addEventListener('appinstalled', function () { done(); });
+        render();
+    })();
     </script>
 </body>
 </html>
