@@ -43,7 +43,19 @@
         border-radius: 10px;
         margin: 0 0 18px;
     }
-    .bimg img { width: 100%; display: block; border-radius: 10px; }
+    .bimg img {
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+        animation: buddhaGlow 8s ease-in-out infinite;
+    }
+    @keyframes buddhaGlow {
+        0%, 100% { box-shadow: 0 0 14px 4px rgba(214, 174, 110, 0.30); }
+        50%      { box-shadow: 0 0 34px 11px rgba(228, 192, 126, 0.55); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .bimg img { animation: none; }
+    }
     .pin.st {
         position: sticky;
         top: 0;
@@ -57,7 +69,7 @@
         .pin.st .bimg img {
             width: auto;
             max-width: 100%;
-            max-height: 20vh;
+            max-height: 42vh;
             margin: 0 auto;
         }
     }
@@ -242,11 +254,11 @@
     <div class="pstick" id="pstick"><picture class="bimg" id="bimg"><source srcset="/images/buddha-linzhong.webp" type="image/webp"><img src="/images/buddha-linzhong.jpg" alt="佛像" fetchpriority="high"></picture>
     <audio id="ap" controls loop preload="auto"></audio></div>
     <video id="vp" controls loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" x-webkit-airplay="allow" preload="auto" style="display:none"></video>
+    </div>
     <div class="hint" id="tiphead"><strong>温馨提示：</strong></div>
     <div class="hint" id="playhint">若音频未自动播放，请点击播放按钮 ▶</div>
     <div class="hint" id="wxhint" style="display:none">② 点击右上角「⋯」，再点击「浮窗」，即可边使用微信边收听</div>
     <div class="hint" id="fshint" style="display:none">点一下视频，再点击右下角的小方框，即可全屏播放</div>
-    </div>
     <div class="trsc" id="trsc"></div>
     <div class="intro-box" id="intro" style="display:none"><div class="intro-head"><span>📖 内容简介</span><button type="button" class="intro-tg" id="intro-tg">收起简介 ▲</button></div><div class="intro-body" id="intro-body"></div></div>
     <div class="lyrics" id="lyrics" style="display:none"></div>
@@ -304,8 +316,15 @@
         document.getElementById('fshint').innerHTML = '② 如需全屏播放，请点一下视频，再点击右下角的小方框 <svg viewBox="0 0 24 24" width="1.4em" height="1.4em" style="vertical-align:-0.25em" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
     } else {
         el = document.getElementById('ap');
-        if (name === '临终劝导词' || name === '中阴身开导词') {
-            document.getElementById('bimg').style.display = 'block';
+        var BUDDHA_IMAGES = {
+            '临终劝导词': '/images/linzhong-gaudao',
+            '中阴身开导词': '/images/linzhong-gaudao'
+        };
+        if (BUDDHA_IMAGES[name]) {
+            var bp = document.getElementById('bimg');
+            bp.querySelector('source').srcset = BUDDHA_IMAGES[name] + '.webp';
+            bp.querySelector('img').src = BUDDHA_IMAGES[name] + '.jpg';
+            bp.style.display = 'block';
             document.getElementById('pin').classList.add('st');
         }
         if (/MicroMessenger/i.test(navigator.userAgent)) {
