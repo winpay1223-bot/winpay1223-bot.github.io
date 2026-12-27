@@ -123,14 +123,6 @@
   }
   .family-box b { display: block; font-size: 16px; color: #8a4a5a; margin-bottom: 4px; }
 
-  .contact-grid { display: block; }
-  .contact-list { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-  .contact-list th, .contact-list td {
-    font-size: 16px; padding: 8px 10px; text-align: left;
-    border-bottom: 1px solid #e5d3b3; color: #4a3a28;
-  }
-  .contact-list th { color: #7a5c3e; font-weight: 700; }
-  .contact-list td:last-child { font-family: Consolas, monospace; }
   .card-preview {
     display: block;
     width: 88%;
@@ -139,12 +131,6 @@
     border-radius: 12px;
     border: 1px solid #e5d3b3;
     box-shadow: 0 3px 12px rgba(160,130,90,.18);
-  }
-  @media (min-width: 600px) {
-    .contact-grid { display: flex; gap: 16px; align-items: flex-start; }
-    .contact-grid .c-left { flex: 1; }
-    .contact-grid .c-right { flex: 0 0 240px; }
-    .card-preview { width: 100%; margin: 0; }
   }
 
   .btn {
@@ -307,17 +293,7 @@
   <div class="card">
     <h2><span class="step-tag" id="tagStep3">第三步</span><span class="step-sub">保存学净妙音网站联络方式</span></h2>
     <p class="desc">为了方便日后与莲友保持联系，建议您保存以下联络方式</p>
-    <div class="contact-grid">
-      <div class="c-left">
-        <table class="contact-list">
-          <tr><th>联系人</th><th>联络方式</th></tr>
-          <tbody id="contact-rows"></tbody>
-        </table>
-      </div>
-      <div class="c-right">
-        <img class="card-preview" id="cardPreview" alt="学净妙音联络卡">
-      </div>
-    </div>
+    <img class="card-preview" id="cardPreview" alt="学净妙音联络卡">
 
     <button type="button" class="btn btn-brown" id="saveBtn">📥 保存联络卡图片</button>
     <p class="save-hint">苹果手机：长按图片，选择「存储到照片」或使用分享菜单保存<br>安卓手机：长按图片，选择「下载图片」或「保存图片」</p>
@@ -379,11 +355,6 @@
     { name: '要师兄', id: 'NMWLSFamtb' },
     { name: '演威师兄', id: 'dttdsn' }
   ];
-
-  // 联络人列表
-  document.getElementById('contact-rows').innerHTML = CONTACTS.map(function (c) {
-    return '<tr><td>' + c.name + '</td><td>' + c.id + '</td></tr>';
-  }).join('');
 
   // ===== 生成联络卡图片（canvas，文字程序化渲染，保证准确）=====
   var cv = document.getElementById('cardCanvas');
