@@ -307,6 +307,23 @@
             clip-path: circle(50%);
         }
 
+        .lotus-end {
+            display: none;
+        }
+
+        html.wx .lotus-end {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-clip-path: circle(50%);
+            clip-path: circle(50%);
+            opacity: 0;
+            transition: opacity .6s ease;
+        }
+
         html.std .p {
             position: absolute;
             width: 3px;
@@ -1010,12 +1027,6 @@
             display: none;
         }
 
-        @media (min-width: 861px) {
-            .install-btn-wrap {
-                display: none;
-            }
-        }
-
         @media (max-width: 860px) {
             .install-btn {
                 font-size: 17px;
@@ -1607,7 +1618,18 @@
             if (started) return;
             started = true;
             var g = document.querySelector('.lotus-gif');
-            if (g && g.dataset && g.dataset.src) g.src = g.dataset.src;
+            if (g && g.dataset && g.dataset.src) {
+                var end = document.querySelector('.lotus-end');
+                g.addEventListener('load', function () {
+                    setTimeout(function () {
+                        if (end && end.dataset && end.dataset.src) {
+                            end.src = end.dataset.src;
+                            end.style.opacity = '1';
+                        }
+                    }, 7800);
+                }, { once: true });
+                g.src = g.dataset.src;
+            }
             var v = document.querySelector('.lotus-video');
             if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         }
@@ -1675,11 +1697,11 @@
         }
 
         function render() {
-            var h = '<div style="font-size:19px;font-weight:700;color:#5a4226;margin-bottom:8px">🌸 把学净妙音放到手机桌面</div>';
+            var h = '<div style="font-size:19px;font-weight:700;color:#5a4226;margin-bottom:8px">🌸 把学净妙音网站放到手机桌面</div>';
             if (isIOS) {
                 h += '<div style="font-size:16.5px;margin-bottom:10px">① 点底部的「分享」图标 <b>⎋</b><br>② 选「添加到主屏幕」<br>③ 点「添加」</div>';
             } else if (!deferred) {
-                h += '<div style="font-size:16.5px;margin-bottom:10px">请点浏览器菜单「⋮」<br>再选「添加到主屏幕」或「安装应用」</div>';
+                h += '<div style="font-size:16.5px;margin-bottom:10px">请点浏览器菜单「⋮」<br>再选「添加到主屏幕」「安装应用」<br>或「添加到桌面」（UC浏览器）</div>';
             }
             h += '<button id="xjmy-install" style="display:block;width:100%;padding:15px;font-size:19px;font-weight:700;letter-spacing:2px;color:#fff;background:#7a5c3e;border:none;border-radius:12px;font-family:inherit;margin-bottom:10px">' +
                  (isIOS || !deferred ? '📲 我知道了' : '📲 安装学净妙音到手机桌面') + '</button>';

@@ -29,7 +29,7 @@
     <meta name="apple-mobile-web-app-title" content="学净妙音">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-    <title>把学净妙音放到手机桌面 - 学净妙音</title>
+    <title>把学净妙音网站放到手机桌面 - 学净妙音</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
     <style>
@@ -305,6 +305,23 @@
             object-fit: cover;
             -webkit-clip-path: circle(50%);
             clip-path: circle(50%);
+        }
+
+        .lotus-end {
+            display: none;
+        }
+
+        html.wx .lotus-end {
+            display: block;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-clip-path: circle(50%);
+            clip-path: circle(50%);
+            opacity: 0;
+            transition: opacity .6s ease;
         }
 
         html.std .p {
@@ -1010,12 +1027,6 @@
             display: none;
         }
 
-        @media (min-width: 861px) {
-            .install-btn-wrap {
-                display: none;
-            }
-        }
-
         @media (max-width: 860px) {
             .install-btn {
                 font-size: 17px;
@@ -1563,7 +1574,7 @@
 
         <main>
             <article class="content-section">
-    <h1>把学净妙音放到手机桌面</h1>
+    <h1>把学净妙音网站放到手机桌面</h1>
     
     <div class="post-content">
         <div class="report-card">
@@ -1584,6 +1595,15 @@
 <p class="wx-note">如果您已经在手机浏览器中打开了网站，可以直接进行第二步。</p>
 
 <h4><span class="ico-grey">2️⃣</span> 第二步：添加到手机桌面</h4>
+<details class="report-catalog" open>
+<summary>📱 UC浏览器（安卓手机）</summary>
+<ul>
+<li>使用 UC浏览器 打开本网站</li>
+<li>点击浏览器的「⋮」菜单（右上角或底部）</li>
+<li>选择「添加到桌面」</li>
+<li>按照手机上的提示，点击确认即可</li>
+</ul>
+</details>
 <details class="report-catalog" open>
 <summary>📱 安卓手机（Chrome 浏览器）</summary>
 <ul>
@@ -1683,7 +1703,18 @@
             if (started) return;
             started = true;
             var g = document.querySelector('.lotus-gif');
-            if (g && g.dataset && g.dataset.src) g.src = g.dataset.src;
+            if (g && g.dataset && g.dataset.src) {
+                var end = document.querySelector('.lotus-end');
+                g.addEventListener('load', function () {
+                    setTimeout(function () {
+                        if (end && end.dataset && end.dataset.src) {
+                            end.src = end.dataset.src;
+                            end.style.opacity = '1';
+                        }
+                    }, 7800);
+                }, { once: true });
+                g.src = g.dataset.src;
+            }
             var v = document.querySelector('.lotus-video');
             if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         }
@@ -1751,11 +1782,11 @@
         }
 
         function render() {
-            var h = '<div style="font-size:19px;font-weight:700;color:#5a4226;margin-bottom:8px">🌸 把学净妙音放到手机桌面</div>';
+            var h = '<div style="font-size:19px;font-weight:700;color:#5a4226;margin-bottom:8px">🌸 把学净妙音网站放到手机桌面</div>';
             if (isIOS) {
                 h += '<div style="font-size:16.5px;margin-bottom:10px">① 点底部的「分享」图标 <b>⎋</b><br>② 选「添加到主屏幕」<br>③ 点「添加」</div>';
             } else if (!deferred) {
-                h += '<div style="font-size:16.5px;margin-bottom:10px">请点浏览器菜单「⋮」<br>再选「添加到主屏幕」或「安装应用」</div>';
+                h += '<div style="font-size:16.5px;margin-bottom:10px">请点浏览器菜单「⋮」<br>再选「添加到主屏幕」「安装应用」<br>或「添加到桌面」（UC浏览器）</div>';
             }
             h += '<button id="xjmy-install" style="display:block;width:100%;padding:15px;font-size:19px;font-weight:700;letter-spacing:2px;color:#fff;background:#7a5c3e;border:none;border-radius:12px;font-family:inherit;margin-bottom:10px">' +
                  (isIOS || !deferred ? '📲 我知道了' : '📲 安装学净妙音到手机桌面') + '</button>';
