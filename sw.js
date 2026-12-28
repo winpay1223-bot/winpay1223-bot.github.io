@@ -1,4 +1,4 @@
-var CACHE = 'xjmy-v17';
+var CACHE = 'xjmy-v18';
 var STATIC = [
   '/manifest.webmanifest',
   '/icons/icon-192.png',
