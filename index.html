@@ -252,7 +252,6 @@
             margin: 0 auto;
             aspect-ratio: 1 / 1;
             border-radius: 50%;
-            border: 2px solid rgba(216,178,110,0.9);
             box-shadow: 0 0 16px rgba(255,210,130,0.45), 0 0 36px rgba(255,210,130,0.22);
             animation: stageGrow 7s ease-in-out 4.8s both;
         }
@@ -286,6 +285,8 @@
             background: transparent;
             -webkit-clip-path: circle(50%);
             clip-path: circle(50%);
+            -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 72%);
+            mask-image: radial-gradient(circle, #000 60%, transparent 72%);
         }
 
         /* WeChat uses an animated image (video autoplay is unreliable in X5) */
@@ -306,6 +307,8 @@
             object-fit: cover;
             -webkit-clip-path: circle(50%);
             clip-path: circle(50%);
+            -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 72%);
+            mask-image: radial-gradient(circle, #000 60%, transparent 72%);
         }
 
         .lotus-end {
@@ -321,6 +324,8 @@
             object-fit: cover;
             -webkit-clip-path: circle(50%);
             clip-path: circle(50%);
+            -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 72%);
+            mask-image: radial-gradient(circle, #000 60%, transparent 72%);
             opacity: 0;
             transition: opacity .6s ease;
         }
@@ -1370,7 +1375,6 @@
                 width: 185px;
                 aspect-ratio: 1 / 1;
                 border-radius: 50%;
-                border: 2px solid rgba(216,178,110,0.9);
                 box-shadow: 0 0 16px rgba(255,210,130,0.45), 0 0 36px rgba(255,210,130,0.22);
                 animation: stageGrow 7s ease-in-out 4.8s both;
             }
