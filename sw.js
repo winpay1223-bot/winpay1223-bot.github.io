@@ -1,6 +1,7 @@
-var CACHE = 'xjmy-v21';
+var CACHE = 'xjmy-v22';
 var STATIC = [
   '/manifest.webmanifest',
+  '/favicon.ico',
   '/icons/icon-192.png',
   '/icons/apple-touch-icon.png'
 ];
