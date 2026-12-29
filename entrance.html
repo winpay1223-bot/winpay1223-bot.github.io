@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>学净妙音</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="shortcut icon" href="/favicon.ico?v=15">
@@ -24,105 +24,123 @@
 </script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html.ext .wx-card { display: none; }
+  html.ext .wx-only { display: none; }
   body {
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #f6f5f3;
+    background: linear-gradient(180deg, #f9f5ec 0%, #f3ecdd 55%, #efe5d2 100%);
     color: #4a3a28;
-    padding: 20px 16px 40px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 28px 18px 44px;
   }
-  .wrap { max-width: 560px; margin: 0 auto; text-align: center; }
-  .lotus { width: 108px; }
-  .brand { font-size: 34px; font-weight: 800; color: #9a7c55; letter-spacing: 7px; margin-bottom: 6px; }
-  h1 { font-size: 27px; font-weight: 700; color: #5a4226; margin-bottom: 8px; }
-  .intro { font-size: 16.5px; line-height: 1.75; color: #6d5942; margin-bottom: 20px; }
+  .wrap { max-width: 460px; margin: 0 auto; text-align: center; }
+
+  .hero { margin-bottom: 22px; }
+  .hero img.lotus {
+    width: 92px; height: 92px;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(160,120,60,.22);
+    margin-bottom: 12px;
+  }
+  .brand {
+    font-size: 36px; font-weight: 800; color: #8a6a42;
+    letter-spacing: 8px; text-indent: 8px; margin-bottom: 6px;
+  }
+  .tagline { font-size: 15.5px; color: #96775a; letter-spacing: 1px; }
+  h1 {
+    font-size: 21px; font-weight: 700; color: #5a4226;
+    margin: 14px 0 4px;
+  }
+  .intro { font-size: 15.5px; color: #7a6248; line-height: 1.6; }
+
   .card {
-    background: #f7f3ec;
-    border: 1px solid #e5d3b3;
-    border-radius: 16px;
-    box-shadow: 0 2px 10px rgba(160,130,90,.10);
+    background: rgba(255,253,248,.92);
+    border: 1px solid #e8d8bd;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(160,130,90,.10);
     padding: 18px 16px;
     text-align: left;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
-  .card h2 { font-size: 21px; font-weight: 700; color: #5a4226; margin-bottom: 8px; }
-  .step-tag {
-    display: inline-block;
-    background: #7a5c3e;
-    color: #fff;
-    font-size: 16.5px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    padding: 6px 18px;
-    border-radius: 999px;
+  .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .card-ico {
+    flex: 0 0 44px; width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8a6a45, #6b4f2a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px;
   }
-  .step-sub {
-    display: block;
-    font-size: 19px;
-    font-weight: 600;
-    color: #4a3a28;
-    margin-top: 10px;
-  }
-  .card .desc { font-size: 16px; line-height: 1.7; color: #6d5942; margin-bottom: 12px; }
+  .card-title { font-size: 19px; font-weight: 700; color: #4a3a28; }
+  .card-sub { font-size: 13.5px; color: #96775a; margin-top: 2px; }
+  .card .desc { font-size: 15.5px; line-height: 1.7; color: #6d5942; margin: 8px 0 12px; }
   .steps { margin-left: 4px; }
-  .steps li { font-size: 16.5px; line-height: 1.9; color: #4a3a28; margin-left: 20px; }
+  .steps li { font-size: 15.5px; line-height: 1.9; color: #4a3a28; margin-left: 20px; }
 
-  details.guide { margin-top: 12px; }
-  details.guide summary {
-    list-style: none;
-    font-size: 16.5px;
-    font-weight: 600;
-    color: #7a5c3e;
-    cursor: pointer;
-    padding: 12px 8px;
-    text-align: center;
-    border: 1px dashed #c8a97e;
-    border-radius: 10px;
-    background: #fffdf8;
-    user-select: none;
+  .btn {
+    display: block; width: 100%;
+    font-family: inherit; text-align: center; text-decoration: none;
+    border-radius: 14px; cursor: pointer; border: none;
   }
-  details.guide summary::-webkit-details-marker { display: none; }
-  details.guide .g-body { padding: 10px 4px 2px; font-size: 15.5px; line-height: 1.8; color: #4a3a28; }
-  details.guide .g-body p { margin-bottom: 8px; }
+  .btn-brown {
+    padding: 17px 10px;
+    font-size: 19px; font-weight: 700; letter-spacing: 2px;
+    color: #fff; background: linear-gradient(180deg, #8a6a45, #6f5230);
+    box-shadow: 0 4px 12px rgba(120,90,50,.28);
+    margin-bottom: 10px;
+  }
+  .btn-brown:active { background: #6b4f2a; }
+  .btn-cream {
+    padding: 13px 10px;
+    font-size: 16.5px; font-weight: 600;
+    color: #7a5c3e; background: #fffdf8;
+    border: 1.5px solid #c8a97e;
+  }
+  .btn-soon {
+    display: inline-block; padding: 12px 10px;
+    font-size: 16px; font-weight: 600;
+    color: #a08a6d; background: #f6efe2;
+    border: 1.5px dashed #d9c6a5; border-radius: 14px;
+    width: 100%; text-align: center; cursor: default;
+  }
 
   .browser-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 12px 0 14px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 9px; margin: 10px 0 12px;
   }
   .b-btn {
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 600;
-    color: #7a5c3e;
-    background: #fffdf8;
-    border: 1.5px solid #c8a97e;
-    border-radius: 12px;
-    min-height: 52px;
-    padding: 10px 6px;
-    cursor: pointer;
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    color: #7a5c3e; background: #fffdf8;
+    border: 1.5px solid #c8a97e; border-radius: 12px;
+    min-height: 50px; padding: 9px 6px; cursor: pointer;
     transition: background .15s, color .15s, border-color .15s;
   }
-  .b-btn.active {
-    background: #7a5c3e;
-    color: #fff;
-    border-color: #7a5c3e;
-  }
-  .b-steps { display: none; margin-bottom: 6px; }
+  .b-btn.active { background: #7a5c3e; color: #fff; border-color: #7a5c3e; }
+  .b-steps { display: none; margin-bottom: 4px; }
   .b-steps.show { display: block; }
 
-  .family-box {
-    background: #fdeef2;
-    border: 1px solid #f0c8d4;
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 15px;
-    line-height: 1.8;
-    color: #6b4a3a;
-    margin-top: 14px;
+  details.guide { margin-top: 10px; }
+  details.guide summary {
+    list-style: none; font-size: 15.5px; font-weight: 600;
+    color: #7a5c3e; cursor: pointer; padding: 11px 8px;
+    text-align: center; border: 1px dashed #c8a97e;
+    border-radius: 10px; background: #fffdf8; user-select: none;
   }
-  .family-box b { display: block; font-size: 16px; color: #8a4a5a; margin-bottom: 4px; }
+  details.guide summary::-webkit-details-marker { display: none; }
+  details.guide .g-body { padding: 10px 4px 2px; font-size: 15px; line-height: 1.8; color: #4a3a28; }
+
+  .family-box {
+    background: linear-gradient(180deg, #fdf1f4, #fdeef2);
+    border: 1px solid #f0c8d4;
+    border-radius: 18px;
+    padding: 16px 16px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .family-box .f-title {
+    font-size: 18px; font-weight: 700; color: #8a4a5a; margin-bottom: 8px;
+  }
+  .family-box p { font-size: 15.5px; line-height: 1.85; color: #6b4a3a; margin-bottom: 6px; }
+  .family-box b { color: #8a4a5a; }
 
   .card-preview {
     display: block;
@@ -133,36 +151,6 @@
     border: 1px solid #e5d3b3;
     box-shadow: 0 3px 12px rgba(160,130,90,.18);
   }
-
-  .btn {
-    display: block;
-    width: 100%;
-    font-family: inherit;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 12px;
-    cursor: pointer;
-  }
-  .btn-brown {
-    padding: 16px 10px;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #fff;
-    background: #7a5c3e;
-    border: none;
-    margin-bottom: 10px;
-  }
-  .btn-brown:active { background: #6b4f2a; }
-  .btn-cream {
-    padding: 13px 10px;
-    font-size: 16.5px;
-    font-weight: 600;
-    color: #7a5c3e;
-    background: #fffdf8;
-    border: 1.5px solid #c8a97e;
-    margin-bottom: 10px;
-  }
   .save-hint { font-size: 13.5px; color: #8a7660; line-height: 1.7; text-align: left; margin-bottom: 12px; }
   #copy-fallback {
     display: none; width: 100%; height: 150px;
@@ -170,15 +158,9 @@
     border: 1px solid #e5d3b3; border-radius: 10px; padding: 10px; margin-bottom: 10px;
   }
   .warm-tip {
-    background: #fdeef2;
-    border: 1px solid #f0c8d4;
-    border-radius: 12px;
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: #7a5a4a;
-    padding: 10px 12px;
-    text-align: left;
-    margin-top: 6px;
+    background: #fdf1f4; border: 1px solid #f0c8d4; border-radius: 12px;
+    font-size: 14px; line-height: 1.7; color: #7a5a4a;
+    padding: 9px 12px; text-align: left; margin-top: 8px;
   }
 
   /* 微信内长按保存浮层 */
@@ -211,35 +193,47 @@
   }
   .wx-close { margin-top: 12px; }
 
-  .divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 20px 0 12px; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 20px 0 10px; }
   .divider .line { height: 1px; width: 90px; background: #d9c6a5; }
   .divider img { width: 30px; }
-  .thanks { font-size: 17px; color: #8a7660; margin-top: 4px; }
+  .thanks { font-size: 16px; color: #8a7660; }
+
   @media (max-width: 380px) {
-    .brand { font-size: 30px; }
-    h1 { font-size: 24px; }
-    .card h2 { font-size: 19px; }
+    .brand { font-size: 31px; letter-spacing: 6px; }
+    h1 { font-size: 19px; }
+    .card-title { font-size: 17.5px; }
+  }
+  @media (min-width: 481px) {
+    .hero img.lotus { width: 104px; height: 104px; }
+    .brand { font-size: 40px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <img class="lotus" src="/images/lotus.png" alt="莲花">
-  <div class="brand">学净妙音</div>
-  <h1 id="pageTitle">微信访问指引</h1>
-  <script>if (!_wx) document.getElementById('pageTitle').textContent = '手机桌面设置指引';</script>
-  <p class="intro">为了方便您日后学习，请先完成以下设置</p>
 
-  <!-- 第一步（仅微信内显示） -->
-  <div class="card wx-card">
-    <h2><span class="step-tag">第一步</span><span class="step-sub">从微信打开手机浏览器</span></h2>
-    <p class="desc">请先在手机浏览器中打开网站</p>
+  <div class="hero">
+    <img class="lotus" src="/icons/icon-192.png?v=15" alt="学净妙音">
+    <div class="brand">学净妙音</div>
+    <p class="tagline">聆听佛法音频及观看视频</p>
+    <h1 id="pageTitle">欢迎您的到来</h1>
+    <p class="intro">请选择以下方式开始使用</p>
+  </div>
+
+  <!-- 微信专用：第一步（仅微信内显示） -->
+  <div class="card wx-only">
+    <div class="card-head">
+      <div class="card-ico">💬</div>
+      <div>
+        <div class="card-title">第一步：从微信打开手机浏览器</div>
+      </div>
+    </div>
+    <p class="desc">请先在手机浏览器中打开本页</p>
     <ol class="steps">
       <li>点击微信右上角的「⋯」菜单</li>
       <li>寻找「在浏览器打开」或类似选项</li>
       <li>选择手机浏览器，打开网站</li>
     </ol>
-
     <details class="guide">
       <summary>找不到「在浏览器打开」？ ▼</summary>
       <div class="g-body">
@@ -248,11 +242,30 @@
     </details>
   </div>
 
-  <!-- 第二步 -->
+  <!-- A. 下载安装手机应用 -->
   <div class="card">
-    <h2><span class="step-tag" id="tagStep2">第二步</span><span class="step-sub">把学净妙音网站添加到手机桌面</span></h2>
-    <p class="desc">在手机浏览器打开网站后，请选择您使用的浏览器：</p>
+    <div class="card-head">
+      <div class="card-ico">📲</div>
+      <div>
+        <div class="card-title">下载安装手机应用</div>
+        <div class="card-sub">安装后使用更流畅</div>
+      </div>
+    </div>
+    <p class="desc">「学净妙音」手机应用测试版现已推出</p>
+    <a class="btn btn-brown" href="/app/xjmy-v1.2.apk" download>📲 下载安卓应用（测试版）</a>
+    <span class="btn-soon">🍎 iPhone 应用即将推出</span>
+  </div>
 
+  <!-- B. 添加到手机桌面 -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-ico">🏠</div>
+      <div>
+        <div class="card-title">添加到手机桌面</div>
+        <div class="card-sub">无需下载，一键进入网站</div>
+      </div>
+    </div>
+    <p class="desc">在手机浏览器打开网站后，请选择您使用的浏览器：</p>
     <div class="browser-btns" id="browserBtns">
       <button type="button" class="b-btn active" data-b="uc">UC浏览器</button>
       <button type="button" class="b-btn" data-b="chrome">Chrome浏览器</button>
@@ -281,32 +294,40 @@
       <li>查看菜单或分享选项，寻找添加到桌面的功能</li>
       <li>如果找不到，可以尝试 Chrome（安卓）或 Safari（iPhone）</li>
     </ol>
-
     <div class="warm-tip">温馨提示：不同手机和浏览器版本，菜单名称可能略有不同</div>
-
-    <div class="family-box">
-      <b>❤️ 帮长辈安装</b>
-      如果您不熟悉手机操作，可以请家人或佛友协助设置，设置完成后，只需轻点手机桌面上的「学净妙音」图标，即可轻松进入网站
-    </div>
   </div>
 
-  <!-- 第三步 -->
+  <!-- C. 直接进入网站 -->
+  <a class="btn btn-brown" href="/">🌐 直接进入网站</a>
+  <a class="btn btn-cream" href="/" style="margin-bottom:14px">暂不设置，直接进入网站</a>
+
+  <!-- 保存联络方式 -->
   <div class="card">
-    <h2><span class="step-tag" id="tagStep3">第三步</span><span class="step-sub">保存学净妙音网站联络方式</span></h2>
+    <div class="card-head">
+      <div class="card-ico">📇</div>
+      <div>
+        <div class="card-title">保存学净妙音网站联络方式</div>
+      </div>
+    </div>
     <p class="desc">为了方便日后与佛友保持联系，建议您保存以下联络方式</p>
     <img class="card-preview" id="cardPreview" alt="学净妙音联络卡">
 
     <button type="button" class="btn btn-brown" id="saveBtn">📥 保存联络卡图片</button>
     <p class="save-hint">苹果手机：长按图片，选择「存储到照片」或使用分享菜单保存<br>安卓手机：长按图片，选择「下载图片」或「保存图片」</p>
-    <button type="button" class="btn btn-cream" id="copyBtn">📋 复制联系方式</button>
+    <button type="button" class="btn btn-cream" id="copyBtn" style="margin-bottom:10px">📋 复制联系方式</button>
     <textarea id="copy-fallback" readonly></textarea>
 
     <div class="warm-tip">温馨提示：保存图片后，可在手机相册或下载文件中查看，方便日后联系</div>
   </div>
 
-  <!-- 底部导航 -->
-  <a class="btn btn-brown" href="/">🌸 完成设置，进入网站</a>
-  <a class="btn btn-cream" href="/">暂不设置，直接进入网站</a>
+  <!-- 帮助长辈安装 -->
+  <div class="family-box">
+    <div class="f-title">❤️ 帮助长辈安装</div>
+    <p>如果您不熟悉手机操作，可以请家人或佛友协助设置</p>
+    <p><b>安卓手机：</b>用自带浏览器或Chrome打开本页 → 菜单「⋮」→「添加到主屏幕」</p>
+    <p><b>苹果手机：</b>用 Safari 打开本页 → 底部「分享」→「添加到主屏幕」</p>
+    <p>设置完成后，只需轻点桌面上的「学净妙音」图标，即可轻松进入网站</p>
+  </div>
 
   <div class="divider"><span class="line"></span><img src="/images/lotus.png" alt=""><span class="line"></span></div>
   <p class="thanks">感谢您的理解与支持，阿弥陀佛！</p>
@@ -336,10 +357,8 @@
     b.addEventListener('click', function () { selectBrowser(b.dataset.b); });
   });
 
-  // 外部浏览器：改步骤编号 + 按 UA 预选浏览器
+  // 外部浏览器：按 UA 预选浏览器
   if (!_wx) {
-    document.getElementById('tagStep2').textContent = '第一步';
-    document.getElementById('tagStep3').textContent = '第二步';
     // 让「添加到桌面」产生的快捷方式指向主页 /（页面内容仍为本指引）
     try { if (location.pathname !== '/') history.replaceState(null, '', '/'); } catch (e) {}
     var u = navigator.userAgent || '', pre = null;
@@ -373,32 +392,26 @@
   }
 
   function drawCard() {
-    // 米色底
     ctx.fillStyle = '#f7f3ec';
     ctx.fillRect(0, 0, W, H);
-    // 浅粉边框
     ctx.strokeStyle = '#e8b7c4';
     ctx.lineWidth = 8;
     rr(18, 18, W - 36, H - 36, 28);
     ctx.stroke();
 
-    // 标题
     ctx.textAlign = 'center';
     ctx.fillStyle = '#8a4a5a';
     ctx.font = '700 58px "Microsoft YaHei", "PingFang SC", sans-serif';
     ctx.fillText('🌸 学净妙音网站，联络方式', W / 2, 115);
 
-    // 分隔线
     ctx.strokeStyle = '#d9c6a5';
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(120, 195); ctx.lineTo(W - 120, 195); ctx.stroke();
 
-    // 提示行
     ctx.fillStyle = '#6d5942';
     ctx.font = '34px "Microsoft YaHei", "PingFang SC", sans-serif';
     ctx.fillText('💬 可加以下微信', W / 2, 260);
 
-    // 联络人
     var y = 345;
     CONTACTS.forEach(function (c) {
       ctx.fillStyle = '#5a4226';
@@ -410,10 +423,8 @@
       y += 150;
     });
 
-    // 分隔线
     ctx.beginPath(); ctx.moveTo(120, y - 30); ctx.lineTo(W - 120, y - 30); ctx.stroke();
 
-    // 结尾
     ctx.fillStyle = '#9a7c55';
     ctx.font = '40px "Microsoft YaHei", "PingFang SC", sans-serif';
     ctx.fillText('🙏 阿弥陀佛！', W / 2, y + 55);
