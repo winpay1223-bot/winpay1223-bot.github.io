@@ -302,8 +302,6 @@
           <li>如果找不到，可以尝试 Chrome（安卓）或 Safari（iPhone）</li>
         </ol>
 
-        <div class="warm-tip" id="hsTip" style="display:none">❤️ 设置完成后，只需轻点手机桌面上的「学净妙音」图标，即可轻松进入网站</div>
-
         <button type="button" class="other-toggle" id="otherToggle">选择其他浏览器 ▾</button>
         <div id="otherPanel" style="display:none">
           <div class="browser-btns" id="browserBtns">
@@ -392,7 +390,6 @@
     uc: document.getElementById('hsUC'),
     other: document.getElementById('hsOther')
   };
-  var hsTip = document.getElementById('hsTip');
   var otherToggle = document.getElementById('otherToggle');
   var otherPanel = document.getElementById('otherPanel');
   var hsOpened = false;
@@ -410,7 +407,6 @@
   function showAutoPanel() {
     if (autoKey && hsPanels[autoKey]) {
       hsPanels[autoKey].classList.add('show');
-      if (autoKey === 'safari') hsTip.style.display = 'block';
     }
   }
 
@@ -451,7 +447,6 @@
     btns.forEach(function (x) { x.classList.toggle('active', x.dataset.b === key); });
     manualPanels.forEach(function (p) { p.classList.toggle('show', p.dataset.b === key); });
     Object.keys(hsPanels).forEach(function (k) { hsPanels[k].classList.remove('show'); });
-    hsTip.style.display = key === 'safari' ? 'block' : 'none';
   }
   btns.forEach(function (b) {
     b.addEventListener('click', function () { selectBrowser(b.dataset.b); });
