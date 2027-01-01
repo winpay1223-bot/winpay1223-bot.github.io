@@ -139,6 +139,11 @@
     padding: 9px 12px; text-align: left; margin-top: 8px;
   }
   .note-line { font-size: 14px; color: #8a7660; line-height: 1.7; margin-top: 2px; }
+  #verCheck {
+    background: none; border: none; padding: 0; cursor: pointer;
+    font-size: 14px; color: #8B6914; text-decoration: underline;
+    font-family: inherit;
+  }
   .ios-note {
     background: #fdf1f4; border: 1px solid #f0c8d4; border-radius: 12px;
     font-size: 15px; line-height: 1.8; color: #7a5a4a;
@@ -230,8 +235,10 @@
       </div>
 
       <div id="apkNormal">
-        <a class="btn btn-brown" id="apkBtn" href="/app/xjmy-v1.7.apk" download>📲 下载安卓应用</a>
+        <a class="btn btn-brown" id="apkBtn" href="/app/xjmy-v1.0.apk" download>📲 下载安卓应用</a>
         <p class="note-line">🤖 仅适用于安卓手机；微信内请先使用浏览器打开。</p>
+        <p class="note-line ver-line">当前版本：v<span id="curVer">1.0</span> ・ <button type="button" id="verCheck">检查最新版本</button></p>
+        <p class="note-line" id="verResult" style="display:none"></p>
       </div>
 
       <div id="apkIosNote" class="ios-note" style="display:none">🍎 安卓应用暂不支持 iPhone，请选择方案二。</div>
@@ -459,6 +466,39 @@
     otherPanel.style.display = 'block';
     otherToggle.textContent = '收起浏览器选择 ▴';
   }
+
+  // ===== 检查最新版本 =====
+  var SITE_VERSION = '1.0';
+  var verResult = document.getElementById('verResult');
+  function cmpVer(a, b) {
+    var x = a.split('.'), y = b.split('.');
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var d = (parseInt(x[i] || '0', 10) - parseInt(y[i] || '0', 10));
+      if (d) return d;
+    }
+    return 0;
+  }
+  document.getElementById('verCheck').addEventListener('click', function () {
+    verResult.style.display = 'block';
+    verResult.textContent = '正在检查更新…';
+    var jsonUrl;
+    try { jsonUrl = new URL('/version.json', document.getElementById('apkBtn').href).href; }
+    catch (e) { jsonUrl = '/version.json'; }
+    fetch(jsonUrl, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error();
+      return r.json();
+    }).then(function (j) {
+      if (cmpVer(j.version, SITE_VERSION) > 0) {
+        document.getElementById('curVer').textContent = j.version;
+        try { document.getElementById('apkBtn').href = new URL(j.apk, jsonUrl).href; } catch (e) {}
+        verResult.textContent = '🌸 发现新版本 v' + j.version + '！请下载最新版本。';
+      } else {
+        verResult.textContent = '✅ 您已安装最新版本，无需更新。';
+      }
+    }).catch(function () {
+      verResult.textContent = '无法连接服务器，请稍后再试。';
+    });
+  });
 
   // 外部浏览器：快捷方式指向主页 /
   if (!_wx) {
