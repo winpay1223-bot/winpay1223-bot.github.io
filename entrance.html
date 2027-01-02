@@ -185,6 +185,14 @@
     .hero img.lotus { width: 104px; height: 104px; }
     .brand { font-size: 40px; }
   }
+  .dl-toast {
+    position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%) translateY(20px);
+    background: #fffdf7; color: #5a4632; border: 1px solid #e4d8c6; border-radius: 12px;
+    padding: 10px 18px; font-size: 14px; line-height: 1.5; box-shadow: 0 4px 16px rgba(90,70,50,.15);
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+    max-width: 86vw; text-align: center; z-index: 99;
+  }
+  .dl-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -461,6 +469,27 @@
 
   // ===== 自动获取最新版本：更新显示与下载链接 =====
   var apkBtn = document.getElementById('apkBtn');
+  // 下载文件名始终取当前链接的真实文件名，随版本发布自动更新
+  function apkName() {
+    try {
+      var p = new URL(apkBtn.href, location.href).pathname.split('/');
+      return p[p.length - 1] || 'app.apk';
+    } catch (e) { return 'app.apk'; }
+  }
+  function syncDownloadAttr() { apkBtn.setAttribute('download', apkName()); }
+  syncDownloadAttr();
+
+  var dlToast = document.createElement('div');
+  dlToast.className = 'dl-toast';
+  document.body.appendChild(dlToast);
+  var dlTimer;
+  apkBtn.addEventListener('click', function () {
+    dlToast.textContent = '📲 已开始下载：' + apkName();
+    dlToast.classList.add('show');
+    clearTimeout(dlTimer);
+    dlTimer = setTimeout(function () { dlToast.classList.remove('show'); }, 4000);
+  });
+
   (function fetchLatest() {
     var jsonUrl;
     try { jsonUrl = new URL('/version.json', apkBtn.href).href; }
@@ -470,7 +499,7 @@
       return r.json();
     }).then(function (j) {
       document.getElementById('curVer').textContent = j.version;
-      try { apkBtn.href = new URL(j.apk, jsonUrl).href; } catch (e) {}
+      try { apkBtn.href = new URL(j.apk, jsonUrl).href; syncDownloadAttr(); } catch (e) {}
     }).catch(function () {});
   })();
 
